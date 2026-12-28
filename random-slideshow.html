@@ -59,6 +59,8 @@ header p{margin:0;color:#666;color:var(--mute)}
 #hud button.pri{background:#e8503a}
 #stage.idle #hud{opacity:0}#stage.idle{cursor:none}
 #bar{position:absolute;left:0;top:0;height:3px;background:#e8503a;width:0;z-index:2}
+#tip{position:absolute;left:50%;top:24px;width:86%;max-width:520px;margin-left:-43%;background:rgba(0,0,0,.8);color:#fff;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6;z-index:3;text-align:center}
+@media (min-width:605px){#tip{margin-left:-260px}}
 #name{position:absolute;left:14px;top:12px;color:#ddd;font-size:13px;text-shadow:0 1px 3px #000;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
 </style>
 <main class="wrap">
@@ -72,6 +74,7 @@ header p{margin:0;color:#666;color:var(--mute)}
       </div>
     </div>
     <div id="name"></div>
+    <div id="tip" hidden></div>
     <div id="hud" hidden>
       <button id="prev" aria-label="前へ">◀</button><button id="play" class="pri" aria-label="一時停止">❚❚</button><button id="next" aria-label="次へ">▶</button><button id="fs" aria-label="全画面">⛶</button>
     </div>
@@ -87,6 +90,7 @@ header p{margin:0;color:#666;color:var(--mute)}
 .ctl select,.ctl input[type=range]{display:block;width:100%;font-size:16px;color:#1a1a1a;color:var(--ink);margin-top:6px}
 .ctl select{min-height:40px;border-radius:8px;border:1px solid #ddd6cc;border:1px solid var(--line);background:#f4f1ec;background:var(--bg);padding:0 8px}
 .ctl input[type=checkbox]{width:22px;height:22px}
+.ctl small{display:block;margin:4px 0 0 32px;font-size:13px;color:#666;color:var(--mute)}
 .ctl output{display:block;color:#1a1a1a;color:var(--ink);font-weight:700;font-size:16px}
 .acts{margin:0 -5px}
 .acts button{margin:5px}
@@ -99,6 +103,7 @@ header p{margin:0;color:#666;color:var(--mute)}
     </label>
     <label class="chk"><input id="cover" type="checkbox">通常画面では枠いっぱいに表示（端を切り取り）</label>
     <label class="chk"><input id="showName" type="checkbox">ファイル名を表示</label>
+    <label class="chk"><input id="awake" type="checkbox">画面を自動で消さない<small id="awSt"></small></label>
   </div>
   <div class="acts">
     <button class="pri" id="add">写真を追加</button><button class="pri" id="fsBig">⛶ 全画面で再生</button><button id="shuffle">今すぐシャッフル</button><button id="selMode">選んで削除</button><button id="clear">すべて削除</button>
@@ -140,7 +145,7 @@ function each(list,fn){for(var i=0;i<list.length;i++)fn(list[i],i)}
 function qa(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var stage=$('stage'),file=$('file'),hud=$('hud'),drop=$('drop'),bar=$('bar');
 var photos=[],order=[],pos=-1,playing=true,timer=null,cur=null,idleT=null,booting=false,sel=null;
-var S={iv:5,fx:'fade',cover:false,showName:false};
+var S={iv:5,fx:'fade',cover:false,showName:false,awake:true};
 try{var o=JSON.parse(localStorage.getItem('rss-set')||'{}');for(var k in o)if(S.hasOwnProperty(k))S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem('rss-set',JSON.stringify(S))}catch(e){}}
 
@@ -384,6 +389,7 @@ $('delSel').onclick=function(){var ids=[];for(var k in sel)ids.push(k);setSel(fa
 
 // ---- 設定 ----
 function applySet(){
+  $('awake').checked=!!S.awake;
   $('iv').value=S.iv;$('ivOut').textContent=S.iv+' 秒';$('fx').value=S.fx;$('cover').checked=S.cover;$('showName').checked=S.showName;
   stage.classList.toggle('cover',!!S.cover);
 }
@@ -392,6 +398,55 @@ $('iv').addEventListener('input',onIv);$('iv').addEventListener('change',onIv);
 $('fx').onchange=function(){S.fx=$('fx').value;save()};
 $('cover').onchange=function(){S.cover=$('cover').checked;stage.classList.toggle('cover',S.cover);save()};
 $('showName').onchange=function(){S.showName=$('showName').checked;var p=find(cur);$('name').textContent=S.showName&&p?p.name:'';save()};
+
+// ---- 画面を消さない ----
+var TINY='data:video/mp4;base64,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';
+var wl=null,vid=null,hackT=null,awState='';
+var iosVer=(function(){var m=/OS (\d+)_/.exec(navigator.userAgent);return /iP(hone|ad|od)/.test(navigator.userAgent)&&m?+m[1]:0})();
+var topLevel=false;try{topLevel=window.top===window}catch(e){}
+function setAw(st){
+  awState=st;
+  $('awSt').textContent=!S.awake?'':st==='on'?'有効になっています':st==='wait'?'画面をタップすると有効になります':st==='no'?'この環境では使えません。端末の設定で自動ロックを「なし」にしてください':'';
+}
+function awakeVideo(){
+  if(!vid){
+    vid=document.createElement('video');
+    vid.setAttribute('muted','');vid.muted=true;vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');vid.loop=true;
+    vid.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+    vid.src=TINY;document.body.appendChild(vid);
+  }
+  try{
+    var r=vid.play();
+    if(r&&r.then)r.then(function(){setAw('on')},function(){setAw('wait')});else setAw('on');
+  }catch(e){setAw('no')}
+}
+function awakeOn(){
+  if(!S.awake||document.hidden)return;
+  if(wl||hackT||(vid&&!vid.paused))return;
+  if(iosVer&&iosVer<10){
+    if(!topLevel){setAw('no');return}
+    hackT=setInterval(function(){if(!document.hidden){window.location.href=window.location.href.split('#')[0];setTimeout(function(){try{window.stop()}catch(e){}},0)}},15000);
+    setAw('on');return;
+  }
+  if(navigator.wakeLock&&navigator.wakeLock.request){
+    navigator.wakeLock.request('screen').then(function(l){
+      wl=l;setAw('on');
+      l.addEventListener('release',function(){wl=null;if(!document.hidden)setAw('wait')});
+    },function(){awakeVideo()});
+    return;
+  }
+  awakeVideo();
+}
+function awakeOff(){
+  if(wl){try{wl.release()}catch(e){}wl=null}
+  if(vid){try{vid.pause()}catch(e){}}
+  if(hackT){clearInterval(hackT);hackT=null}
+  setAw('');
+}
+$('awake').onchange=function(){S.awake=$('awake').checked;save();if(S.awake)awakeOn();else awakeOff()};
+document.addEventListener('click',awakeOn,true);
+document.addEventListener('touchend',awakeOn,true);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)awakeOn()});
 
 // ---- 操作 ----
 $('add').onclick=function(){file.click()};
@@ -421,10 +476,21 @@ function setFull(on){
   $('fs').textContent=on?'✕':'⛶';$('fs').setAttribute('aria-label',on?'全画面を終了':'全画面');
   if(on){wake();try{window.scrollTo(0,0)}catch(e){}}
 }
+var tipT=null;
+function fsTip(){
+  var api=stage.requestFullscreen||stage.webkitRequestFullscreen;
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!ios||navigator.standalone||(api&&topLevel))return;
+  var t=$('tip');
+  t.innerHTML='アドレスバーまで消すには、Safariの共有ボタン（□↑）から<b>「ホーム画面に追加」</b>を選び、ホーム画面のアイコンから開いてください。';
+  t.hidden=false;clearTimeout(tipT);tipT=setTimeout(function(){t.hidden=true},7000);
+}
+$('tip').onclick=function(e){e.stopPropagation();$('tip').hidden=true};
 function toggleFs(){
   if(!photos.length)return;
   var on=!stage.classList.contains('full');
   setFull(on);
+  if(on)fsTip();else $('tip').hidden=true;
   try{
     var r;
     if(on){var f=stage.requestFullscreen||stage.webkitRequestFullscreen;if(f)r=f.call(stage)}
@@ -483,6 +549,7 @@ function restore(){
   });
 }
 applySet();render();
+if(S.awake){setAw('wait');awakeOn()}
 if(legacy)$('keepNote').textContent='この端末では、ページを閉じると写真の選択は消えます。';
 var crashed=false;try{crashed=localStorage.getItem('rss-boot')==='1'}catch(e){}
 try{if(window.indexedDB&&!legacy)indexedDB.deleteDatabase('rss')}catch(e){}
