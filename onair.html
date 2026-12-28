@@ -6,6 +6,7 @@
 <meta name="claude:search" content="生放送中に赤く点灯するオンエアランプ。番組表に登録した時刻になると番組タイトルを表示し、長い番組名は横にスクロールする。現在時刻と残り時間、次の番組も一画面で見せる。古い iPad の横置き・縦置きで常時表示する、放送スタジオ用のサイン兼時計。ON AIR light, studio clock, tally sign.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ON AIR">
 <meta name="format-detection" content="telephone=no">
@@ -50,13 +51,14 @@ button.on{background:#f6f1ee;color:#140e0d;border-color:#f6f1ee;font-weight:bold
 #nh{color:#b3a5a1;font-size:16px}#nt{font-size:22px;font-weight:bold}#nw{font-size:18px}#nc{color:#b3a5a1;font-size:15px}
 #bar{position:absolute;left:0;right:0;bottom:0;height:60px;padding:8px 2%;background:#17110f;white-space:nowrap}
 #bar button{margin-right:6px}#keep{margin-left:14px}#vid{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
-#open{position:absolute;right:2%;margin:0!important}
+#rt{position:absolute;right:2%;top:8px}#bar #open{margin-right:0}
+.full #stage{bottom:0;cursor:pointer}.full #bar{display:none}.full.bar #bar{display:block}
 @media (orientation:portrait){
 #lamp{height:36%}#prog{top:40%;height:24%}
 #clock{width:94%;top:66%;height:14%}#date{width:94%;top:80%;height:4%}
 #next{left:3%;top:86%;height:14%;border-left:0;border-top:1px solid #4a3e3b;padding:8px 0 0}
 }
-@media (orientation:portrait) and (max-width:500px){#nh,#nc{display:none}#nt{font-size:17px}#nw{font-size:15px}#bar button{padding:0 9px;margin-right:3px;font-size:14px}#bar #keep{margin-left:3px;padding:0 6px}}
+@media (orientation:portrait) and (max-width:500px){#nh,#nc{display:none}#nt{font-size:17px}#nw{font-size:15px}#bar button{padding:0 7px;margin-right:3px;font-size:14px}#bar #keep{margin-left:3px;padding:0 4px;width:64px;font-size:13px;line-height:1.25;white-space:normal;vertical-align:top}}
 @media (max-height:480px){#nh,#nc{display:none}#nt{font-size:15px}#nw{font-size:13px;line-height:1.3}}
 </style>
 <style id="mq"></style>
@@ -71,7 +73,7 @@ button.on{background:#f6f1ee;color:#140e0d;border-color:#f6f1ee;font-weight:bold
 </div>
 <div id="bar">
   <button id="m-auto" type="button">自動</button><button id="m-on" type="button">点灯</button><button id="m-off" type="button">消灯</button><button id="keep" type="button">画面を消さない</button>
-  <button id="open" type="button">番組表</button>
+  <div id="rt"><button id="fs" type="button">全画面</button><button id="open" type="button">番組表</button></div>
 </div>
 
 <style>
@@ -124,6 +126,9 @@ input{width:100%;height:46px;padding:0 12px;border:1px solid #6d5d59;background:
   <h2>生放送前の予告</h2>
   <p class="hint">生放送の何分前から STANDBY を表示するか。</p>
   <button id="s-" type="button">−</button><span class="num" id="sv"></span><button id="s+" type="button">+</button>
+
+  <div id="fsbox"><h2 id="fsh">全画面表示</h2>
+  <p class="hint" id="fst"></p></div>
 
   <h2>番組名のスクロール</h2>
   <div class="seg"><button id="q-auto" type="button">長いときだけ</button><button id="q-on" type="button">いつも</button><button id="q-off" type="button">しない</button></div>
@@ -335,6 +340,30 @@ function hide(){if(document.activeElement)document.activeElement.blur();$('panel
 $('open').onclick=function(){draw();edit(-1);$('msg').hidden=true;$('panel').hidden=false;$('panel').scrollTop=0;};
 $('close').onclick=hide;
 
+/* ---- 全画面: Fullscreen API、なければ(古い iPad)ホーム画面のアイコンから起動 ---- */
+var R=document.documentElement,barT=0,
+  alone=navigator.standalone===true||!!(window.matchMedia&&(matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches)),
+  req=R.requestFullscreen||R.webkitRequestFullscreen||R.webkitRequestFullScreen,
+  HOW='この端末のブラウザでは、ボタンだけではアドレスバーを隠せません。ブラウザの共有ボタン(またはメニュー)から「ホーム画面に追加」して、できたアイコンから開いてください。';
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement);}
+function showBar(){R.classList.add('bar');clearTimeout(barT);barT=setTimeout(function(){R.classList.remove('bar');},5000);}
+function fsSync(){
+  var f=isFs()||alone;
+  if(f)R.classList.add('full');else R.classList.remove('full');
+  $('fs').textContent=isFs()?'全画面を終了':'全画面';$('fs').hidden=alone&&!isFs();
+  if(f)showBar();refit();
+}
+function fsHelp(){draw();edit(-1);$('msg').hidden=true;$('fst').textContent=HOW;$('panel').hidden=false;$('fsh').scrollIntoView();}
+$('fst').textContent=req||alone?'全画面中は下のボタンも隠れます。画面をタップすると5秒間出ます。':HOW;
+$('fs').onclick=function(){
+  if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen).call(document);return;}
+  if(!req){fsHelp();return;}
+  var p=req.call(R);if(p&&p['catch'])p['catch'](fsHelp);
+};
+$('stage').onclick=function(){if(R.classList.contains('full')){if(R.classList.contains('bar'))R.classList.remove('bar');else showBar();}};
+$('bar').onclick=function(){if(R.classList.contains('full'))showBar();};
+document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
+
 /* ---- 画面を消さない: Wake Lock API、使えなければ無音の極小動画を再生し続ける ---- */
 var lock=null,asking=false,vid=null,playing=false;
 function keepOn(){return st.awake!==false;}
@@ -375,7 +404,7 @@ $('keep').onclick=function(){
 };
 keepDraw();keep();
 
-setMode('auto');loop();
+setMode('auto');fsSync();loop();
 })();
 </script>
 </body>
