@@ -38,6 +38,8 @@ button.on{background:#f6f1ee;color:#140e0d;border-color:#f6f1ee;font-weight:bold
 #title{position:absolute;left:0;right:0;top:0;height:70%;overflow:hidden;font-weight:bold}
 #title span{display:inline-block}
 .idle #title{color:#8d7f7b}
+.eco.rest #lamp{background:#000;border-color:#2a2321}.eco.rest #word{color:#2f2725}
+.eco.rest #sub,.eco.rest #title{color:#7d716d}.eco.rest #clock{color:#b9aeaa}.eco.rest #stage{background:#000}
 #meta{position:absolute;left:0;right:0;bottom:0;height:26%}
 #range,#left{position:absolute;top:0;height:78%;white-space:nowrap}
 #range{left:0;width:48%;color:#d8ccc8}#left{right:0;width:48%;text-align:right;font-weight:bold}
@@ -138,6 +140,10 @@ input{width:100%;height:46px;padding:0 12px;border:1px solid #6d5d59;background:
   <div id="fsbox"><h2 id="fsh">全画面表示</h2>
   <p class="hint" id="fst"></p></div>
 
+  <h2>省電力</h2>
+  <div class="seg"><button id="e-on" type="button">オン</button><button id="e-off" type="button">オフ</button></div>
+  <p class="hint">オンにすると、放送がない間は画面を暗くして時計を分表示にし、長い番組名のスクロールは約1分に1回にします。生放送の予告と放送中は秒まで表示します。</p>
+
   <h2>番組名のスクロール</h2>
   <div class="seg"><button id="q-auto" type="button">長いときだけ</button><button id="q-on" type="button">いつも</button><button id="q-off" type="button">しない</button></div>
   <p class="hint">「しない」では、長い番組名を小さくして折り返します。</p>
@@ -174,7 +180,7 @@ try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.items&&sv.items.lengt
 /* 以前の見本のまま使っていた端末は、プリセットに入れ替える */
 if(st.items.length&&st.items.every(function(i){return i.sample;}))st.items=preset('');
 var saveOk=true;
-function store(){try{localStorage.setItem(KEY,JSON.stringify(st));saveOk=true;}catch(e){saveOk=false;}}
+function store(){memo=null;try{localStorage.setItem(KEY,JSON.stringify(st));saveOk=true;}catch(e){saveOk=false;}}
 var VID='data:video/mp4;base64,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IAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGawBjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGa4BjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGbABjwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZsgGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZtAGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZtgGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZuAGPCMARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBm6AY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBm8AY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBm+AY8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmgAX8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAZBmiAX8IwBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGaQBfwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAABkGaYBXwjAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH';
 var mode='auto',testRun=null,seen={},fitted={};
 
@@ -187,7 +193,15 @@ function clockOf(d){return d.getHours()+':'+p2(d.getMinutes());}
 /* 番組の「実際の放送回」を開始・終了の Date にする */
 function occ(it,y,m,d){return {title:it.title,live:it.live,
   s:new Date(y,m,d,0,it.start),e:new Date(y,m,d+(it.end<=it.start?1:0),0,it.end)};}
+var memo=null;
 function find(now){
+  if(memo&&now>=memo.from&&now<memo.to)return memo;
+  var f=search(now),to=+now+600000;
+  if(f.cur)to=Math.min(to,+f.cur.e);
+  if(f.next)to=Math.min(to,+f.next.s);
+  return (memo={cur:f.cur,next:f.next,from:+now,to:to});
+}
+function search(now){
   var cur=null,next=null,i,k,o,c,a;
   function look(o){
     if(o.s<=now&&now<o.e){if(!cur||o.s>cur.s||(+o.s===+cur.s&&o.live&&!cur.live))cur=o;}
@@ -221,7 +235,19 @@ function fit(id,text,opt){
 }
 function txt(id,t){if(seen[id]!==t){$(id).textContent=t;seen[id]=t;}}
 
+var timer=0,mq=null;
+function eco(){return st.eco!==false;}
+/* 秒が要らない間は最長15秒ごと、それ以外は毎秒ちょうどに起きる */
 function tick(){
+  var slow=false,t,d;
+  try{slow=paint();}catch(e){}
+  t=Date.now()+st.offset*1000;
+  d=1005-(t%1000+1000)%1000;
+  if(slow)d=Math.min(15000,60005-(t%60000+60000)%60000);
+  clearTimeout(timer);timer=setTimeout(tick,d);
+}
+function css(id,k,v){var q=id+k;if(seen[q]!==v){$(id).style[k]=v;seen[q]=v;}}
+function paint(){
   var now=new Date(Date.now()+st.offset*1000),r=find(now),c=r.cur,n=r.next,
     sec=Math.floor(now/1000)*1000,cls,word='ON AIR',sub;
   var soon=n&&n.live&&(n===testRun||n.s-now<=st.standby*60000)&&mode==='auto'&&!(c&&c.live);
@@ -231,6 +257,8 @@ function tick(){
   else if(soon){cls='soon';word='STANDBY';sub='まもなく生放送 あと '+dur(n.s-sec);}
   else{cls='off';sub=c?'収録番組を放送中':'放送していません';}
   if(!c)cls+=' idle';
+  var rest=eco()&&!c&&!soon&&!live&&$('panel').hidden;
+  if(eco())cls+=' eco';if(rest)cls+=' rest';
   if(soon&&now.getSeconds()%2)cls+=' tick';
   if(document.body.className!==cls)document.body.className=cls;
   fit('word',word,{k:.98});
@@ -238,9 +266,9 @@ function tick(){
   if(c||soon)title(c?c.title:n.title);else idle();
   var rg=c?clockOf(c.s)+' – '+clockOf(c.e):(soon?clockOf(n.s)+' 開始':''),lf=c?'残り '+dur(c.e-sec):'';
   fit('range',rg);fit('left',lf,{key:lf.replace(/\d/g,'0')});
-  $('track').style.visibility=c?'visible':'hidden';
-  if(c)$('fill').style.width=((now-c.s)/(c.e-c.s)*100).toFixed(1)+'%';
-  fit('clock',p2(now.getHours())+':'+p2(now.getMinutes())+':'+p2(now.getSeconds()),{key:'c',k:1});
+  css('track','visibility',c?'visible':'hidden');
+  if(c)css('fill','width',((now-c.s)/(c.e-c.s)*100).toFixed(1)+'%');
+  fit('clock',p2(now.getHours())+':'+p2(now.getMinutes())+(rest?'':':'+p2(now.getSeconds())),{key:rest?'cm':'c',k:1});
   fit('date',now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日('+WD[now.getDay()]+')',{k:.9});
   if(n){
     var same=n.s.toDateString()===now.toDateString();
@@ -248,11 +276,14 @@ function tick(){
     txt('nw',(same?'':(n.s.getMonth()+1)+'/'+n.s.getDate()+'('+WD[n.s.getDay()]+') ')+clockOf(n.s)+' '+(n.live?'生放送':'収録'));
   }else{txt('nt','予定なし');txt('nw','');}
   txt('nc',hasSample()?'見本の番組表で動作中':'');
+  if(mq&&eco()&&Date.now()-mq.at>Math.max(60,mq.T+10)*1000)runMq();
+  return rest;
 }
-function idle(){var sp=$('title').firstChild;if(fitted.title==='放送待機中')return;
+function runMq(){var sp=$('title').firstChild;mq.at=Date.now();
+  sp.style.webkitAnimation=sp.style.animation='none';void sp.offsetWidth;
+  sp.style.webkitAnimation=sp.style.animation=mq.name+' '+mq.T.toFixed(2)+'s linear '+(eco()?'1':'infinite');}
+function idle(){var sp=$('title').firstChild;if(fitted.title==='放送待機中')return;mq=null;
   sp.style.webkitAnimation=sp.style.animation='none';fit('title','放送待機中');}
-function loop(){try{tick();}catch(e){}
-  setTimeout(loop,1005-((Date.now()+st.offset*1000)%1000+1000)%1000);}
 function refit(){fitted={};tick();}
 window.addEventListener('resize',refit);
 window.addEventListener('orientationchange',function(){setTimeout(refit,400);});
@@ -267,6 +298,7 @@ var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').match
 function title(t){
   var m=st.scroll||'auto',key=m+'|'+t,box=$('title'),sp=box.firstChild,H,W,f,w;
   if(fitted.title===key)return;
+  mq=null;
   sp.style.webkitAnimation=sp.style.animation='none';
   if(m==='off'||still){fitted.title='';fit('title',t,{wrap:true});fitted.title=key;return;}
   sp.textContent=t;seen.title=t;fitted.title=key;
@@ -279,7 +311,7 @@ function title(t){
     x=function(p){return '{-webkit-transform:translate3d('+p+'px,0,0);transform:translate3d('+p+'px,0,0)}';},
     k=name+'{0%'+x(0)+a.toFixed(3)+'%'+x(0)+b.toFixed(3)+'%'+x(-Math.ceil(w))+(b+.001).toFixed(3)+'%'+x(W)+'100%'+x(0)+'}';
   $('mq').textContent='@-webkit-keyframes '+k+'@keyframes '+k;
-  sp.style.webkitAnimation=sp.style.animation=name+' '+T.toFixed(2)+'s linear infinite';
+  mq={name:name,T:T,at:0};runMq();
 }
 var mqn=0;
 
@@ -307,6 +339,7 @@ function draw(){
   $('smp').hidden=!hasSample();
   $('sv').textContent=st.standby?st.standby+'分前':'なし';
   ['auto','on','off'].forEach(function(k){$('q-'+k).className=(st.scroll||'auto')===k?'on':'';});
+  $('e-on').className=eco()?'on':'';$('e-off').className=eco()?'':'on';
   $('ov').textContent=(st.offset>0?'+':'')+st.offset.toFixed(1)+'秒';
 }
 function seg(){
@@ -356,9 +389,10 @@ $('p-day').onclick=function(){var d=$('p-date').value,ok=/^\d{4}-\d\d-\d\d$/.tes
   if(ok)load(preset(d),'プリセットを '+(+d.slice(5,7))+'月'+(+d.slice(8))+'日だけの予定として読み込みました。');};
 $('p-clr').onclick=function(){load([],'番組をすべて消しました。');};
 $('undo').onclick=function(){if(undoItems){st.items=undoItems;done('元に戻しました。');}};
-$('test').onclick=function(){var n=Date.now()+st.offset*1000;testRun={title:'動作テスト',live:true,s:new Date(n+10000),e:new Date(n+70000)};
+$('test').onclick=function(){var n=Date.now()+st.offset*1000;memo=null;testRun={title:'動作テスト',live:true,s:new Date(n+10000),e:new Date(n+70000)};
   setMode('auto');hide();};
 function step(k,by,lo,hi){return function(){st[k]=Math.min(hi,Math.max(lo,st[k]+by));store();draw();tick();};}
+$('e-on').onclick=function(){st.eco=true;store();draw();refit();};$('e-off').onclick=function(){st.eco=false;store();draw();refit();};
 $('s-').onclick=step('standby',-1,0,60);$('s+').onclick=step('standby',1,0,60);
 $('o-').onclick=step('offset',-.5,-600,600);$('o+').onclick=step('offset',.5,-600,600);
 ['auto','on','off'].forEach(function(k){$('q-'+k).onclick=function(){st.scroll=k;store();draw();};});
@@ -430,7 +464,7 @@ $('keep').onclick=function(){
 };
 keepDraw();keep();
 
-setMode('auto');fsSync();loop();
+setMode('auto');fsSync();
 })();
 </script>
 </body>
