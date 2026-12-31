@@ -131,6 +131,15 @@ select{font:inherit;font-size:16px;color:var(--g);background:var(--k);border:1px
 #bang.go{display:grid;place-items:center;font:800 min(62vh,90vw)/1 "Saira Extra Condensed",Impact,"Arial Narrow",sans-serif;color:#ff2d1c;-webkit-text-stroke:6px #fff;paint-order:stroke fill;animation:bg 1.3s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bg{0%{transform:scale(.2);opacity:0}14%{transform:scale(1.08);opacity:1}22%,70%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){#bang.go{display:none}#vg{opacity:.5}#train[data-p="3"] .last::before{opacity:.45}}
+#bat{flex:none;display:grid;justify-items:center;gap:1px;font-size:13px;line-height:1.15;white-space:nowrap;color:var(--g)}#bat[hidden]{display:none}
+#bat b{font-weight:inherit;font-size:16px}
+#bat .c{display:flex;gap:2px;width:52px;height:17px;padding:2px;border:1.5px solid;position:relative;margin-right:4px}
+#bat .c::after{content:"";position:absolute;right:-5px;top:3px;bottom:3px;width:3px;background:currentColor}
+#bat .c i{flex:1;background:currentColor;opacity:.16}#bat .c i.f{opacity:1}
+#bat.ch .c i.n{animation:bl 1.4s steps(1) infinite;opacity:1}
+#bat.lo{color:#ffd23d}#bat.lo .c{animation:bl 2s steps(1) infinite}
+footer button[id]{padding:0 9px}footer .note[id]{padding:0 4px;line-height:1.2}
+@media(max-height:600px){.low .cal[class] td{height:17px;font-size:16px}.last[class]{padding-top:4px}footer button[id]{min-height:38px}}
 </style></head><body><div id="app">
 <svg class="vh" aria-hidden="true"><defs>
 <pattern id="sl" width="4" height="1.6" patternUnits="userSpaceOnUse"><path d="M0 1.3h4" stroke="#030500" stroke-width=".45" stroke-opacity=".75"/></pattern>
@@ -217,7 +226,7 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <div id="wd"></div></section>
 </div></main>
 <div id="vg"></div><div id="bang" aria-hidden="true">!</div>
-<footer><button id="cfgBtn" aria-expanded="false" aria-controls="cfg">設定</button><button id="fs">全画面</button><p class="note" id="wnote" aria-live="polite"></p></footer>
+<footer><button id="cfgBtn" aria-expanded="false" aria-controls="cfg">設定</button><button id="fs">全画面</button><div id="bat" role="img" hidden><span class="c"><i></i><i></i><i></i><i></i><i></i></span><span><b id="bp"></b> <span id="bs"></span></span></div><p class="note" id="wnote" aria-live="polite"></p></footer>
 
 <style>
 #cfg{position:fixed;inset:0;margin:auto;width:min(94vw,400px);height:max-content;max-height:96%;overflow:auto;padding:0 12px 12px;display:grid;gap:8px;border:2px solid var(--g);z-index:2}#cfg[hidden]{display:none}
@@ -232,7 +241,7 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <label>新宿駅まで（分）<input id="walk" type="number" min="0" max="180" inputmode="numeric"></label>
 <label>時間外の開始<input id="tOt" type="time"></label>
 <label>時間外の終了<input id="tOe" type="time"></label>
-<p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。</p>
+<p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。<br><span id="bn"></span></p>
 <button id="demo">アラートを試す（12秒）</button>
 <button id="reset">初期値に戻す</button><button id="cfgX">閉じる</button></section>
 </div>
@@ -358,13 +367,13 @@ $('pv').onclick=()=>{calOff--;cal()};$('nx').onclick=()=>{calOff++;cal()};$('td'
 const X0={at:Date.UTC(2026,11,28,11,25),t:7.6,c:'clear',src:'気象データ提供：株式会社ウェザーニューズ',days:[['2026-12-28',9,4,20,'clear'],['2026-12-29',11,2,20,'clear'],['2026-12-30',10,1,20,'clear'],['2026-12-31',8,3,60,'rain'],['2027-01-01',16,5,60,'rain'],['2027-01-02',9,1,20,'clear'],['2027-01-03',11,2,20,'clear'],['2027-01-04',13,2,20,'clear']]};
 let X=store.get('wx');if(!X||!(X.at>X0.at))X=X0;
 const wt=n=>{const d=new Date(X.at);return n-X.at>6*36e5?'要更新':`${d.getUTCHours()}:${p2(d.getUTCMinutes())}`};
-function wx(){
+function wx(){setTimeout(fit);
   const n=jst(),t=iso(n),ds=X.days.filter(x=>x[0]>=t),d0=ds[0]&&ds[0][0]===t?ds[0]:null,fresh=n-X.at<3*36e5,c=fresh?X.c:d0&&d0[4];
   $('wi').innerHTML=c?icon(c):'';
   $('wn').innerHTML=c?`<b>${fresh?Math.round(X.t):d0[1]}℃</b><br>${IN[c]}${fresh?'':' 最高'}`:'要更新';
   const v=ds.slice(0,5),mx=Math.max(...v.map(x=>x[1])),mn=Math.min(...v.map(x=>x[2])),sp=Math.max(1,mx-mn);
   $('wd').innerHTML=v.map(x=>{const d=new Date(x[0]+'T00:00Z'),w=x[0]===t?'今日':W[d.getUTCDay()];return`<div role="img" aria-label="${d.getUTCDate()}日 ${IN[x[4]]} 最高${x[1]}度 最低${x[2]}度 降水確率${x[3]}%">${w}<svg viewBox="0 0 8 8">${icon(x[4])}</svg><span class="rg"><i data-h="${x[1]}" data-l="${x[2]}" style="top:${(mx-x[1])/sp*100}%;bottom:${(x[2]-mn)/sp*100}%;min-height:3px"></i></span><u${x[3]>=50?' class="r"':''}>${x[3]}${x[3]===100?'':'%'}</u></div>`}).join('');
-  if(X.om)$('wnote').innerHTML='<a href="https://open-meteo.com/" style="color:inherit">Weather data by Open-Meteo.com</a>（表示用に加工）';else $('wnote').textContent=X.src;$('wat').textContent=wt(n);}
+  if(X.om)$('wnote').innerHTML='<a href="https://open-meteo.com/" style="color:inherit">Weather data by Open-Meteo.com</a>（加工）';else $('wnote').textContent=X.src;$('wat').textContent=wt(n);}
 const URL_='https://api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.70&timezone=Asia%2FTokyo&forecast_days=7&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max';
 const code=c=>c<=1?'clear':c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain';
 let busy=false;
@@ -381,6 +390,13 @@ $('wup').hidden=false;$('wup').onclick=load;stale();setInterval(stale,5*6e4);
 document.addEventListener('visibilitychange',stale);
 
 /* 設定 */
+/* 電池。対応ブラウザ（AndroidのChromeなど）だけで表示する */
+(async()=>{let b;try{b=await navigator.getBattery()}catch{}
+  if(!b){$('bn').textContent='電池残量はこのブラウザでは取得できません。';return}
+  const show=()=>{const p=Math.round(b.level*100),n=Math.max(p?1:0,Math.round(p/20)),e=$('bat'),t=b.charging?(p>=100?'満充電':'充電中'):'未充電';
+    $('bp').textContent=p+'%';$('bs').textContent=t;e.setAttribute('aria-label',`電池残量${p}% ${t}`);
+    e.className=b.charging?'ch':p<=20?'lo':'';e.querySelectorAll('i').forEach((x,i)=>x.className=i<n?(b.charging&&p<100&&i===n-1?'f n':'f'):'');e.hidden=false};
+  b.addEventListener('levelchange',show);b.addEventListener('chargingchange',show);show();fit()})();
 /* 全画面 */
 {const E=document.documentElement,on=()=>document.fullscreenElement||document.webkitFullscreenElement,b=$('fs');
   b.hidden=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true;
