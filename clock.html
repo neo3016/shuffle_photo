@@ -8,12 +8,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="終電クロック">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic&family=Chakra+Petch:wght@500&family=Zen+Kaku+Gothic+New:wght@500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E6%99%82%E9%96%93%E5%A4%96&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&text=ALERTVSIONCU!&display=swap">
 <style>
 :root{color-scheme:dark;--k:#000;--g:#b4ff00;--m:#8cc614;--d:#3f5a00;--f:#1c2900;--p:#0a0f00;--h:#a3e600}
 :root.nx{--k:#050800;--g:#c4ff3d;--m:#93c92a;--d:#3f5a12;--f:#182405;--p:#0c1202;--h:#182405;--n0:#3f6600;--n1:#8fe000;--n2:#a4f500;--n3:#b4ff00;--n4:#e2ff9c;--n5:#1c2f02;--n6:#f3ffd2;--n7:#56751f;--n8:#6d8a35;--b1:#22330a;--b2:#101a04;--g1:#d2eea0;--g2:#1f3306;--g3:#0b1402;--pcb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80' fill='none' stroke='%23263a0a' stroke-width='1.5'%3E%3Cpath d='M0 12h34l12 12h30l10-10h34M0 58h20l14-14h40l16 16h30M58 24v20M96 60v20M96 0v14'/%3E%3Cg fill='%23050800'%3E%3Ccircle cx='58' cy='24' r='3'/%3E%3Ccircle cx='58' cy='44' r='3'/%3E%3Ccircle cx='96' cy='60' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 :root.nx.amber{--k:#0c0704;--g:#ffb36b;--m:#cf8a4c;--d:#5e3a1d;--f:#25150a;--p:#150c06;--h:#25150a;--n0:#8a3a08;--n1:#ff6a10;--n2:#ff7a1a;--n3:#ff9a45;--n4:#ffd6a1;--n5:#3a1b08;--n6:#ffe0b0;--n7:#7a4a28;--n8:#8d6340;--b1:#3a2110;--b2:#1d1007;--g1:#e8b98a;--g2:#40210e;--g3:#1a0c05;--pcb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80' fill='none' stroke='%233d2411' stroke-width='1.5'%3E%3Cpath d='M0 12h34l12 12h30l10-10h34M0 58h20l14-14h40l16 16h30M58 24v20M96 60v20M96 0v14'/%3E%3Cg fill='%230c0704'%3E%3Ccircle cx='58' cy='24' r='3'/%3E%3Ccircle cx='58' cy='44' r='3'/%3E%3Ccircle cx='96' cy='60' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+:root.cy{--k:#030500;--g:#b8ff00;--m:#93cc14;--d:#466600;--f:#1a2900;--p:#0a1100;--h:#1a2900;--n2:#9dff00;--n4:#e6ffa8;--c1:#00e5ff;--c2:#ff2bd6}
 :root.ot{--g:#ff3020;--m:#ff8126;--d:#7a1c00;--f:#2b0800;--p:#160400;--h:#e02616}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overscroll-behavior:none}
@@ -46,8 +48,92 @@ section{border:1px solid;border-color:var(--d) var(--m) var(--m) var(--d);backgr
 .nx #train.hot .last{background:var(--n5);color:var(--n4)}.nx #train.hot .pg{border-color:var(--d)}
 .nx .low button{border-width:0}
 select{font:inherit;font-size:16px;color:var(--g);background:var(--k);border:1px solid var(--d);min-height:44px;width:8.5em;padding:0 8px}
+.cy body{font-family:"Chakra Petch","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-weight:500;background:repeating-linear-gradient(0deg,#0a1100 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#0a1100 0 1px,transparent 1px 22px),var(--k)}
+.cy main section{position:relative;border-color:var(--m);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.cy main section::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(225deg,var(--g) 11.6px,transparent 0),linear-gradient(45deg,var(--g) 11.6px,transparent 0)}
+.cy .now{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23030500'/%3E%3Cstop offset='1' stop-color='%234a7f00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0h400v140H0z'/%3E%3Cpath fill='%231d3500' d='M-5 140V82l6-6h20v64z'/%3E%3Cpath fill='%231d3500' d='M24 140V88l6-6h30v58z'/%3E%3Cpath fill='%231d3500' d='M60 140V85l6-6h27v61z'/%3E%3Cpath fill='%231d3500' d='M95 140V88l6-6h28v58z'/%3E%3Cpath fill='%231d3500' d='M133 140V89l6-6h16v57z'/%3E%3Cpath fill='%231d3500' d='M155 140V65l6-6h23v81z'/%3E%3Cpath fill='%231d3500' d='M184 140V86l6-6h17v60z'/%3E%3Cpath fill='%231d3500' d='M211 140V88l6-6h23v58z'/%3E%3Cpath fill='%231d3500' d='M244 140V77l6-6h13v69z'/%3E%3Cpath fill='%231d3500' d='M268 140V54l6-6h30v92z'/%3E%3Cpath fill='%231d3500' d='M304 140V54l6-6h28v92z'/%3E%3Cpath fill='%231d3500' d='M341 140V77l6-6h11v69z'/%3E%3Cpath fill='%231d3500' d='M358 140V37l6-6h27v109z'/%3E%3Cpath fill='%231d3500' d='M392 140V65l6-6h19v81z'/%3E%3Cpath fill='%23091200' d='M-5 140V117l6-6h27v29z'/%3E%3Cpath d='M4 120h2.4M4 134h2.4M9 120h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M11 111v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M29 140V80l6-6h15v66z'/%3E%3Cpath d='M33 90h2.4M33 97h2.4M33 132h2.4M38 90h2.4M38 125h2.4M43 125h2.4M43 132h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M39 74v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M55 140V120l6-6h31v26z'/%3E%3Cpath d='M59 123h2.4M69 130h2.4M79 123h2.4M84 123h2.4M84 130h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M73 114v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M94 140V77l6-6h14v69z'/%3E%3Cpath d='M98 80h2.4M98 101h2.4M103 87h2.4M103 122h2.4M103 129h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M104 71v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M115 140V93l6-6h10v53z'/%3E%3Cpath d='M119 103h2.4M119 110h2.4M119 117h2.4M124 96h2.4M124 103h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath fill='%23091200' d='M136 140V99l6-6h27v47z'/%3E%3Cpath d='M140 130h2.4M145 116h2.4M145 130h2.4M150 130h2.4M155 102h2.4M160 109h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M152 93v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M170 140V77l6-6h13v69z'/%3E%3Cpath d='M174 87h2.4M174 101h2.4M174 108h2.4M174 129h2.4M179 87h2.4M179 122h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M179 71v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M190 140V90l6-6h27v56z'/%3E%3Cpath d='M194 100h2.4M194 107h2.4M199 107h2.4M199 128h2.4M199 135h2.4M204 93h2.4M204 100h2.4M209 107h2.4M209 114h2.4M209 121h2.4M209 128h2.4M214 128h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath fill='%23091200' d='M228 140V94l6-6h16v52z'/%3E%3Cpath d='M232 118h2.4M237 111h2.4M237 118h2.4M237 132h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath fill='%23091200' d='M251 140V89l6-6h27v57z'/%3E%3Cpath d='M255 92h2.4M255 99h2.4M260 106h2.4M260 113h2.4M260 120h2.4M260 127h2.4M265 92h2.4M265 106h2.4M270 134h2.4M275 99h2.4M275 106h2.4M275 120h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath fill='%23091200' d='M286 140V91l6-6h31v55z'/%3E%3Cpath d='M290 122h2.4M290 129h2.4M295 94h2.4M295 101h2.4M295 115h2.4M295 129h2.4M300 94h2.4M300 115h2.4M300 122h2.4M305 108h2.4M310 108h2.4M315 94h2.4M315 115h2.4M315 122h2.4M315 129h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath fill='%23091200' d='M328 140V82l6-6h30v64z'/%3E%3Cpath d='M332 92h2.4M332 99h2.4M332 120h2.4M332 134h2.4M337 92h2.4M337 134h2.4M342 127h2.4M347 85h2.4M347 99h2.4M347 113h2.4M347 120h2.4M347 134h2.4M357 92h2.4M357 99h2.4M357 113h2.4M357 127h2.4M357 134h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M346 76v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M366 140V86l6-6h12v60z'/%3E%3Cpath d='M370 96h2.4M375 89h2.4M375 96h2.4M375 110h2.4M375 117h2.4M375 124h2.4M375 131h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3Cpath d='M375 80v-9' stroke='%23091200' stroke-width='1.5'/%3E%3Cpath fill='%23091200' d='M386 140V105l6-6h30v41z'/%3E%3Cpath d='M390 115h2.4M395 108h2.4M395 129h2.4M400 108h2.4M405 108h2.4M415 108h2.4M415 115h2.4M415 122h2.4M415 129h2.4' stroke='%2382b400' stroke-width='1.6'/%3E%3C/svg%3E") center bottom/cover}
+.cy #clk{height:clamp(42px,24vh - 78px,96px);animation:gl 7s steps(1) infinite}
+@keyframes gl{0%,93%,100%{transform:none}94%{transform:translateX(-3px) skewX(-7deg)}95.5%{transform:translateX(4px)}97%{transform:skewX(5deg)}98%{transform:none}}
+.cy #date{text-shadow:0 0 6px #000,-1.2px 0 #ff2bd699,1.2px 0 #00e5ff99}
+.cy .dt b{padding:2px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.cy .bar{background:repeating-linear-gradient(115deg,var(--f) 0 4px,var(--p) 4px 8px);padding:0 16px 0 0;min-height:24px}
+.cy .bar span:first-child{background:var(--g);color:var(--k);padding:2px 18px 2px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.cy .bar span:last-child{background:var(--k);padding:0 5px}
+.cy .pg{border-color:var(--m);transform:skewX(-25deg);margin-inline:4px}.cy .pg i{background:repeating-linear-gradient(90deg,var(--g) 0 9px,var(--k) 9px 11px);box-shadow:3px 0 0 var(--c2)}
+.cy #train.hot .last{background:#2b0024;color:#fff}.cy #train.hot .pg{border-color:var(--c2)}.cy #train.hot .pg i{background:repeating-linear-gradient(90deg,var(--c2) 0 9px,var(--k) 9px 11px)}
+.cy .ls tr.z td{background:linear-gradient(var(--f),var(--f))}.cy .ls tr.z td:first-child{box-shadow:inset 4px 0 var(--c2)}
+.cy .cal .t{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.cy .low button{border-color:var(--d)}.cy #nx{border-right:0}
+.cy footer button{border-color:var(--m);background:linear-gradient(225deg,var(--m) 8px,transparent 0),var(--k);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.cy .low .bar{gap:0;padding-right:12px}.cy .low .bar span:first-child{flex:none;padding:2px 13px 2px 7px}.cy .low .bar span:last-child{padding:0}
+#train .bar span:first-child{font-size:clamp(19px,min(5.7vw,3.6vh),25px);line-height:1.3}
+@media(orientation:landscape) and (min-width:560px){#train .bar span:first-child{font-size:clamp(17px,2.6vw,25px)}}
+#board{position:relative;margin:0 6px 6px;border:2px solid #3b4147;border-radius:3px;background:#050505;overflow:hidden;font-family:DotGothic16,"MS Gothic","Osaka-Mono",monospace;font-weight:400;clip-path:none}
+.cy #board{margin-left:14px;margin-right:14px}
+#board::after{content:"";position:absolute;inset:18px 0 0;pointer-events:none;background:repeating-linear-gradient(0deg,#0005 0 .5px,transparent .5px 2px),repeating-linear-gradient(90deg,#0005 0 .5px,transparent .5px 2px)}
+#board th{font:13px/18px "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#e9edf0;background:#23282d;padding:0 6px;text-align:left}
+#board .n{text-align:right}
+#board td,#train #board tr.z td{padding:0 6px;font-size:17px;line-height:23px;background:none;box-shadow:none;color:#ffb04a}
+#board td.b,#train #board tr.z td.b{color:#57b6ff}#board td.v,#train #board tr.z td.v{color:#a2ff66}
+#board em{font-style:normal;color:#ff6250;margin-left:.4em;animation:bl 2s steps(1) infinite}
+@media(max-height:600px){#board td,#train #board tr.z td{line-height:21px}#board{margin-bottom:4px}.cal td{height:18px}.last{padding-bottom:4px}main{gap:3px;padding:3px}.pg{margin:4px 0}}
+@media(max-height:700px){#board td,#train #board tr.z td{line-height:21px}#tnote{height:20px;line-height:19px}#board{margin-bottom:4px}}
+@media(min-height:701px){#board{margin-top:5px}}
+@keyframes bl{0%,75%{opacity:1}76%,100%{opacity:.25}}
+#tnote{height:22px;padding:0;overflow:hidden;white-space:nowrap;border-top:1px solid #23282d;color:#a2ff66;font-size:16px;line-height:21px}
+#tnote[hidden]{display:none}
+#tnote span{display:inline-block;padding-left:100%;animation:tk 22s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){#tnote span{padding-left:6px}}
+#board{--fs:clamp(18px,min(5.4vw,3.4vh),24px)}
+#board td,#train #board tr.z td{font-size:var(--fs);line-height:1.2;padding:0 4px;white-space:nowrap}
+#board th{padding:0 4px;font-size:14px}
+#board td i{font-style:normal;font-size:.65em}#board em{margin-left:.3em}
+#tnote,#tnote[class]{height:calc(var(--fs)*1.2);font-size:calc(var(--fs)*.95);line-height:1.2}
+.cy #board{margin-left:10px;margin-right:10px}
+#train .last .r{font-size:clamp(15px,min(4.3vw,2.7vh),19px)}
+@media(orientation:landscape) and (min-width:560px){#board{--fs:clamp(18px,2.5vw,24px)}#train .last .r{font-size:clamp(14px,1.9vw,18px)}}
+:root{--hol:#eaff9e;--sat:var(--g)}:root.cy{--hol:#ff5fe0;--sat:#4deaff}:root.ot{--hol:#ffb52e}:root.nx{--hol:var(--n4)}
+.cy .low section:last-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.cy .low section:last-child::after{background:linear-gradient(225deg,var(--g) 11.6px,transparent 0)}
+@media(max-height:600px){#wd .rg[class]{min-height:14px;margin:14px 0}#wd[id] svg{margin:1px 0 0}}
+.now .dt[class]{font-size:clamp(23px,min(8.4vw,4.7vh),40px);line-height:1.05;margin-top:clamp(4px,1vh,10px)}
+@media(max-height:600px){.low .cal td{height:18px}}
+#date small{font-size:.52em;color:inherit;margin-right:.25em}
+#alert #otd{display:block;font-size:clamp(20px,min(6.4vw,3.8vh),30px);line-height:1.15}
+#alert p[class]{line-height:1.2}#alert p span{font-size:15px;line-height:1.25;display:inline-block}
+@media(orientation:landscape) and (min-width:560px){.now .dt[class]{font-size:clamp(20px,3.8vw,38px)}#alert #otd{font-size:clamp(18px,2.9vw,28px)}}
+#date,#otd,#dow{font-family:DotGothic16,"MS Gothic","Osaka-Mono",monospace;font-weight:400}
+#date,#alert #otd{display:flex;align-items:center;gap:.1em}
+#alert #otd{justify-content:flex-end}
+#date svg,#otd svg{width:auto;height:.98em;flex:none}.cy #date svg{height:1.22em}.cy .now #date{background:#030500c0;padding:0 7px 0 6px;margin-left:-6px}
+#date s,#otd s{text-decoration:none;font-size:.72em;line-height:1;align-self:flex-end;padding-bottom:.08em}
+#date .y{display:flex;align-items:center;gap:.1em;font-size:.5em;align-self:flex-end;margin-right:.45em}
+#otd em{font-style:normal;font-size:.95em;line-height:1;margin-left:.25em}
+#cdw{display:flex;align-items:center;gap:8px}#cdw #cd{flex:1}
+#cs{flex:0 0 17%;height:clamp(20px,10vh - 28px,44px);align-self:flex-end}
+#ph{flex:none;align-self:flex-end;display:flex;align-items:center;gap:5px;background:var(--a);color:#000;padding:3px 9px 3px 7px;font:800 25px/1 "Saira Extra Condensed",Impact,"Arial Narrow",sans-serif;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+#ph b{font-size:46px;font-weight:inherit;line-height:.9}
+#ph small{display:block;font:13px/1.2 DotGothic16,"MS Gothic",monospace;color:inherit;letter-spacing:.5em}
+#ph[hidden],#cs[hidden]{display:none}
+#train[data-p="1"]{--a:#ffe34d;--ab:#1b1700;--ao:#332c00}#train[data-p="2"]{--a:#ff9a24;--ab:#1f0f00;--ao:#3d1e00}#train[data-p="3"]{--a:#ff2d1c;--ab:#2b0400;--ao:#5c0d05}
+#train[data-p] .last{color:var(--a);background:repeating-linear-gradient(0deg,#0005 0 1px,transparent 1px 3px),linear-gradient(90deg,transparent 0 45%,color-mix(in srgb,var(--a) 28%,transparent) 50%,transparent 55%) 0 0/300% 100%,var(--ab);box-shadow:inset 0 0 0 2px var(--a);animation:sw 3.2s linear infinite}
+#train[data-p] .last .off{fill:var(--ao)}
+#train[data-p] .pg{border-color:var(--a)}#train[data-p] .pg i{background:repeating-linear-gradient(90deg,var(--a) 0 5px,#000 5px 7px);box-shadow:none}
+@keyframes sw{from{background-position:0 0,100% 0,0 0}to{background-position:0 0,0 0,0 0}}
+#train[data-p="3"] .last{color:#fff;position:relative}
+#train[data-p="3"] .last>*{position:relative}
+#train[data-p="3"] .last::before{content:"";position:absolute;inset:2px;background:#d01404;animation:pu 1.2s ease-in-out infinite}
+#train[data-p="3"] #ph{background:#fff;color:#c40f00}
+#vg,#bang{position:fixed;inset:0;pointer-events:none;z-index:1;display:none}
+.al #vg{display:block;box-shadow:inset 0 0 46px 8px #ff1e0a;animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:.12}50%{opacity:.75}}
+#bang.go{display:grid;place-items:center;font:800 min(62vh,90vw)/1 "Saira Extra Condensed",Impact,"Arial Narrow",sans-serif;color:#ff2d1c;-webkit-text-stroke:6px #fff;paint-order:stroke fill;animation:bg 1.3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bg{0%{transform:scale(.2);opacity:0}14%{transform:scale(1.08);opacity:1}22%,70%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){#bang.go{display:none}#vg{opacity:.5}#train[data-p="3"] .last::before{opacity:.45}}
 </style></head><body><div id="app">
 <svg class="vh" aria-hidden="true"><defs>
+<pattern id="sl" width="4" height="1.6" patternUnits="userSpaceOnUse"><path d="M0 1.3h4" stroke="#030500" stroke-width=".45" stroke-opacity=".75"/></pattern>
 <linearGradient id="gl"><stop stop-color="var(--g1)" stop-opacity=".34"/><stop offset=".16" stop-color="var(--g2)" stop-opacity=".35"/><stop offset=".8" stop-color="var(--g3)" stop-opacity=".4"/><stop offset="1" stop-color="var(--g1)" stop-opacity=".22"/></linearGradient>
 <radialGradient id="ha"><stop stop-color="var(--n1)" stop-opacity=".5"/><stop offset="1" stop-color="var(--n1)" stop-opacity="0"/></radialGradient>
 <linearGradient id="ba" x2="0" y2="1"><stop stop-color="var(--n8)"/><stop offset="1" stop-color="var(--b2)"/></linearGradient></defs></svg>
@@ -84,27 +170,42 @@ table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
 .note{padding:2px 8px;font-size:13px;line-height:1.3;color:var(--m)}
 </style>
 <section id="train"><h2 class="bar"><span>新宿 → 立川 終電まで</span><span id="dia"></span></h2>
-<div class="last"><svg id="cd" role="img"></svg><div class="pg"><i id="pg"></i></div>
+<div class="last"><div id="cdw"><div id="ph" hidden><b>!</b><span><i id="pn" style="font-style:normal"></i><small id="pj"></small></span></div><svg id="cd" role="img"></svg><svg id="cs" aria-hidden="true" preserveAspectRatio="xMinYMax" hidden></svg></div><div class="pg"><i id="pg"></i></div>
 <p class="r" id="leave"></p></div>
-<table class="ls" aria-label="種別、行先、発車、あと"><colgroup><col style="width:24%"><col><col style="width:18%"><col style="width:29%"></colgroup><tbody id="rows"></tbody></table>
-<p class="note" id="tnote" hidden></p></section>
+<div id="board"><table class="ls"><colgroup><col style="width:27%"><col style="width:17%"><col><col style="width:26.5%"></colgroup><thead><tr><th>種別</th><th class="n">発車</th><th>行先</th><th class="n">あと</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="tnote"><span></span></p></div></section>
 
 <style>
 .low{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:4px}
 .low section{display:flex;flex-direction:column}
-.cn{display:flex;align-items:center}.cn span{flex:1;text-align:center;font-size:15px;white-space:nowrap}
-.cn button{min-height:40px;min-width:38px;padding:0 6px;font-size:14px}
+.cn{display:flex;align-items:stretch;background:var(--p);min-height:40px}
+.cn>span{flex:1;display:flex;align-items:center;gap:6px;padding-left:9px;white-space:nowrap}
+#ym b{font-weight:inherit;font-size:31px;line-height:1;letter-spacing:-.03em}
+#ym i{font-style:normal;font-size:13px;line-height:1.1;color:var(--m)}
+.cn button{min-height:40px;min-width:34px;padding:0 5px;font-size:14px;border-width:0 0 0 1px}
 .cal{flex:1}
-.cal th{font-weight:400;font-size:13px;line-height:1.2;color:var(--m);padding:1px;background:var(--p);height:18px}
-.cal td{text-align:center;height:clamp(19px,3.3vh,34px);font-size:16px;line-height:1;padding:0}
-.cal .h{color:var(--m);text-decoration:underline;text-underline-offset:3px}
-.cal .t{background:var(--g);color:var(--k)}
-.wx{display:grid;grid-template-columns:30px 1fr auto;gap:6px;align-items:center;padding:4px 0 4px 6px;font-size:13px;line-height:1.15;min-height:46px}
-.wx b{font-weight:400;font-size:22px;line-height:1}
+.cal th{font-weight:inherit;font-size:13px;line-height:1.2;color:var(--m);padding:1px;height:18px;border-block:1px solid var(--d)}
+.cal td{text-align:center;height:clamp(19px,3.3vh,34px);font-size:17px;line-height:1;padding:0}
+.cal th:first-child,.cal .h{color:var(--hol)}.cal th:last-child,.cal .s{color:var(--sat)}
+.cal .o{color:var(--d);font-size:13px}
+.cal .q{opacity:.7}
+.cal .H{background:radial-gradient(circle at 50% calc(100% - 3px),var(--hol) 1.6px,transparent 2.1px)}
+.cal tr.w td:not(.t){background-color:var(--f)}
+.cal tr.w td:first-child{box-shadow:inset 3px 0 var(--g)}
+.cal .t{background:var(--g);color:var(--k);opacity:1}
+.ot .cal .t{clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%)}
+.wx{display:grid;grid-template-columns:36px 1fr auto;gap:6px;align-items:center;padding:3px 0 3px 7px;font-size:13px;line-height:1.1;min-height:46px}
+.wx b{font-weight:inherit;font-size:27px;line-height:1}
 .wx button{min-height:40px;padding:0 5px;font-size:13px}
-#wd{flex:1;display:grid;grid-auto-rows:1fr}
-#wd div{display:grid;grid-template-columns:2.4em 18px 1fr auto;gap:5px;align-items:center;padding:0 6px;border-top:1px solid var(--d);font-size:14px;white-space:nowrap}
-#wd small{text-align:right}
+#wd{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--d);background:repeating-linear-gradient(0deg,var(--p) 0 1px,transparent 1px 9px);overflow:hidden}
+#wd>div{display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:15px;padding-bottom:2px;border-left:1px solid var(--f)}
+#wd>div:first-child{border:0;background:var(--f)}
+#wd svg{width:19px;margin:3px 0 1px;flex:none}
+#wd .rg{flex:1;position:relative;width:100%;min-height:22px;margin:15px 0}
+#wd .rg i{position:absolute;left:50%;width:10px;margin-left:-5px;background:repeating-linear-gradient(0deg,var(--g) 0 3px,var(--k) 3px 4px)}
+#wd .rg i::before,#wd .rg i::after{position:absolute;left:-14px;right:-14px;text-align:center;font-style:normal}
+#wd .rg i::before{content:attr(data-h);bottom:100%}#wd .rg i::after{content:attr(data-l);top:100%;color:var(--m)}
+#wd u{text-decoration:none;color:var(--m);padding:0 1px;letter-spacing:-.03em}#wd u.r{background:var(--sat);color:var(--k)}
 footer{display:flex;align-items:center;gap:8px;padding:0 4px 4px}
 footer button{min-height:40px;flex:none}footer .note{flex:1}
 </style>
@@ -115,6 +216,7 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <div class="wx"><svg id="wi" viewBox="0 0 8 8"></svg><div id="wn"></div><button id="wup" hidden>更新</button></div>
 <div id="wd"></div></section>
 </div></main>
+<div id="vg"></div><div id="bang" aria-hidden="true">!</div>
 <footer><button id="cfgBtn" aria-expanded="false" aria-controls="cfg">設定</button><button id="fs">全画面</button><p class="note" id="wnote" aria-live="polite"></p></footer>
 
 <style>
@@ -124,13 +226,14 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 #cfg input{font-size:16px;width:8.5em;padding:0 8px}
 </style>
 <section id="cfg" hidden aria-label="設定"><h2>設定</h2>
-<label>昼の見た目<select id="look"><option value="nixie">黄緑ニキシー</option><option value="amber">橙ニキシー</option><option value="lime">黄緑ドット</option></select></label>
+<label>昼の見た目<select id="look"><option value="cyber">サイバーパンク</option><option value="tube">黄緑ニキシー</option><option value="amber">橙ニキシー</option><option value="lime">黄緑ドット</option></select></label>
 <label>平日の終電<input id="tWk" type="time"></label>
 <label>土休日の終電<input id="tHo" type="time"></label>
 <label>新宿駅まで（分）<input id="walk" type="number" min="0" max="180" inputmode="numeric"></label>
 <label>時間外の開始<input id="tOt" type="time"></label>
 <label>時間外の終了<input id="tOe" type="time"></label>
 <p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。</p>
+<button id="demo">アラートを試す（12秒）</button>
 <button id="reset">初期値に戻す</button><button id="cfgX">閉じる</button></section>
 </div>
 <script>{
@@ -148,7 +251,7 @@ function segs(el,s,label){let x=0,o='';
   el.setAttribute('viewBox',`0 0 ${x-1} 18`);el.setAttribute('aria-label',label);el.innerHTML=o}
 
 /* ニキシー管。1本の管に、点灯した数字と消えた陰極を重ねて描く */
-let NX=false;
+let NX=false,CY=false;
 const N=['M7 0C2.5 0 0 5 0 12S2.5 24 7 24 14 19 14 12 11.5 0 7 0z','M7 0V24','M.5 6C.5 2 3.5 0 7 0s6.5 2.2 6.5 6C13.5 12 1.5 17 .3 24H14','M1 0H13L6.5 9.5C11 9.5 13.8 12.5 13.8 16.8S11 24 6.8 24 .8 22 .2 18.5','M10.5 24V0L0 17H14','M13 0H2.5L1.3 10.5C3 9.2 5 8.7 7 8.7c4.2 0 7 3 7 7.5S11 24 6.8 24 .8 22 .2 19','M11 0C5 4 0 10 0 16.5 0 21 3 24 7 24s7-3 7-7.3S11 9.6 7 9.6 .8 12 .2 15','M0 0H14C9 8 5.5 16 5 24','M7 11C3.5 11 1.2 8.7 1.2 5.5S3.5 0 7 0s5.8 2.3 5.8 5.5S10.5 11 7 11C3 11 0 13.7 0 17.5S3 24 7 24s7-2.7 7-6.5S11 11 7 11z','M3 24C9 20 14 14 14 7.5 14 3 11 0 7 0S0 3 0 7.3 3 14.4 7 14.4s6.2-2.4 6.8-5.4'];
 const lit=d=>`<path d="${d}" stroke="var(--n1)" stroke-opacity=".28" stroke-width="5"/><path d="${d}" stroke="var(--n2)" stroke-opacity=".75" stroke-width="2.7"/><path d="${d}" stroke="var(--n6)" stroke-width="1.25"/>`;
 function tubes(el,s,label){let x=0,o='';
@@ -158,15 +261,24 @@ function tubes(el,s,label){let x=0,o='';
 const CL='M2.2 6.2a1.6 1.6 0 0 1 0-3.2 2.1 2.1 0 0 1 4-.2 1.7 1.7 0 0 1-.2 3.4z',CU='M2.2 5a1.6 1.6 0 0 1 0-3.2 2.1 2.1 0 0 1 4-.2A1.7 1.7 0 0 1 6 5z';
 const NI={clear:'M4 2.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 1 0 0-3.2M4 .4v.9M4 6.7v.9M.4 4h.9M6.7 4h.9M1.5 1.5l.6.6M5.9 5.9l.6.6M1.5 6.5l.6-.6M5.9 2.1l.6-.6',cloud:CL,rain:CU+'M2.4 6v1.5M4 6v1.5M5.6 6v1.5',snow:CU+'M2.4 6.2v.01M4 7.3v.01M5.6 6.2v.01'};
 
+/* サイバーパンクの数字。角を落とした線を、シアンとマゼンタの色ずれと走査線で重ねる */
+let LK='';
+const K=['M3 0H11L14 3V21L11 24H3L0 21V3Z','M2.5 4L7 0V24M2 24H12','M0 4V3L3 0H11L14 3V9L11 12H3L0 15V24H14','M0 0H11L14 3V9L11 12L14 15V21L11 24H0M4 12H11','M1 0V12L3 15H14M10.5 6V24','M14 0H0V11H11L14 14V21L11 24H0','M13 0H3L0 3V21L3 24H11L14 21V14L11 11H0','M0 0H14V5L6 14V24','M3 0H11L14 3V9L11 12L14 15V21L11 24H3L0 21V15L3 12L0 9V3ZM3 12H11','M1 24H11L14 21V3L11 0H3L0 3V10L3 13H14'];
+function neon(el,s,label){let x=2.5,d='';
+  for(const c of s){if(c===':'){d+=`<path d="M${x+.6} 7h2.2M${x} 17h2.2"/>`;x+=6.5}else{d+=`<path transform="translate(${x})" d="${K[c]}"/>`;x+=19}}
+  const w=x-2.5,g=(c,sw,o,t='')=>`<g stroke="${c}" stroke-width="${sw}" stroke-opacity="${o}"${t&&` transform="translate(${t})"`}>${d}</g>`;
+  el.setAttribute('viewBox',`0 0 ${w} 29`);el.setAttribute('aria-label',label);
+  el.innerHTML=`<g transform="translate(0 2.5)" fill="none" stroke-linejoin="bevel">${g('#030500',6.5,.8)}${g('var(--n2)',5.4,.22)}${g('var(--c2)',2.6,.95,'-.95 .3')}${g('var(--c1)',2.6,.95,'.95 -.3')}${g('var(--g)',2.7,1)}</g><path d="M0 0h${w}v29H0z" fill="url(#sl)"/>`}
+
 /* ドット文字 */
 const G={0:[14,17,17,17,17,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[31,2,4,2,1,17,14],4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],':':[0,0,1,0,1,0,0]};
-function dots(el,s,label){
-  const key=s+OT+NX;if(el.dataset.s===key)return;el.dataset.s=key;if(OT)return segs(el,s,label);if(NX)return tubes(el,s,label);let x=0,on='',off='';
+function dots(el,s,label,f=''){
+  const key=s+OT+NX+CY+f;if(el.dataset.s===key)return;el.dataset.s=key;if(OT||f)return segs(el,s,label);if(NX)return tubes(el,s,label);if(CY)return neon(el,s,label);let x=0,on='',off='';
   for(const c of s){const w=c===':'?1:5;G[c].forEach((r,y)=>{for(let i=0;i<w;i++){const d=`M${x+i} ${y}h.86v.86h-.86z`;if(r>>(w-1-i)&1)on+=d;else if(w>1)off+=d}});x+=w+1}
   el.setAttribute('viewBox',`0 0 ${x-1.14} 6.86`);el.setAttribute('aria-label',label);
   el.innerHTML=`<path class="off" d="${off}"/><path class="on" d="${on}"/>`}
 const I={clear:[24,66,60,189,189,60,66,24],cloud:[0,56,124,126,255,255,126,0],rain:[56,126,255,255,0,84,168,0],snow:[56,126,255,255,0,146,68,17]},IN={clear:'晴れ',cloud:'くもり',rain:'雨',snow:'雪'};
-const icon=k=>{if(NX)return`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${NI[k]}" stroke="var(--n2)" stroke-opacity=".4" stroke-width="1.1"/><path d="${NI[k]}" stroke="var(--n4)" stroke-width=".5"/></g>`;let d='';I[k].forEach((r,y)=>{for(let i=0;i<8;i++)if(r>>(7-i)&1)d+=`M${i} ${y}h.88v.88h-.88z`});return`<path class="on" d="${d}"/>`};
+const icon=k=>{if(NX||CY)return`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${NI[k]}" stroke="var(--n2)" stroke-opacity=".4" stroke-width="1.1"/><path d="${NI[k]}" stroke="var(--n4)" stroke-width=".5"/></g>`;let d='';I[k].forEach((r,y)=>{for(let i=0;i<8;i++)if(r>>(7-i)&1)d+=`M${i} ${y}h.88v.88h-.88z`});return`<path class="on" d="${d}"/>`};
 
 /* 祝日とダイヤ */
 const H={'2027-01-01':'元日','2027-01-11':'成人の日','2027-02-11':'建国記念の日','2027-02-23':'天皇誕生日','2027-03-21':'春分の日','2027-03-22':'振替休日','2027-04-29':'昭和の日','2027-05-03':'憲法記念日','2027-05-04':'みどりの日','2027-05-05':'こどもの日','2027-07-19':'海の日','2027-08-11':'山の日','2027-09-20':'敬老の日','2027-09-23':'秋分の日','2027-10-11':'スポーツの日','2027-11-03':'文化の日','2027-11-23':'勤労感謝の日'};
@@ -175,52 +287,71 @@ const offDay=t=>{const d=new Date(t),k=iso(t).slice(5);return d.getUTCDay()%6===
 // 立川に停まる終電間際の列車。分は運行日の0時から
 const T={wk:[[23,28,'中央特快','大月'],[23,32,'快速','豊田'],[23,38,'快速','豊田'],[23,42,'快速','青梅'],[23,48,'中央特快','高尾'],[23,51,'快速','高尾'],[23,55,'快速','豊田'],[24,0,'快速','高尾'],[24,5,'快速','豊田'],[24,11,'快速','豊田']],
 ho:[[23,25,'快速','大月'],[23,32,'快速','豊田'],[23,38,'快速','高尾'],[23,45,'快速','青梅'],[23,50,'快速','高尾'],[23,55,'快速','豊田'],[24,2,'快速','高尾'],[24,7,'快速','豊田'],[24,15,'快速','豊田']]};
-const DEF={wk:'00:11',ho:'00:15',walk:10,ot:'17:45',oe:'09:00',look:'nixie'};let C={...DEF,...store.get('cfg')};
+const DEF={wk:'00:11',ho:'00:15',walk:10,ot:'17:45',oe:'09:00',look:'cyber'};let C={...DEF,...store.get('cfg')};if(!['cyber','tube','amber','lime'].includes(C.look))C.look='cyber';
 const mins=s=>{const[h,m]=s.split(':').map(Number);return(h<4?h+24:h)*60+m};
 const hm=m=>Math.floor(m/60)%24+':'+p2(m%60);
 const left=ms=>{const m=Math.ceil(ms/6e4),h=Math.floor(m/60);return h?`${h}時間${p2(m%60)}分`:`${m}分`};
 
 // 画面の高さに合わせて列車の行数を決める
-let NR=3;const nr=()=>{const h=innerHeight,l=innerWidth>h&&innerWidth>=560;NR=l?(h<380?1:h<460?3:5):h<600?1:h<650?2:h<710?3:h<770?4:5};nr();addEventListener('resize',()=>{nr();tick()});
-let rowKey='',calOff=0,dayKey='';
+let NR=3,TK=true;
+const fit=()=>{const h=innerHeight,over=()=>document.documentElement.scrollHeight>innerHeight,l=innerWidth>h&&innerWidth>=560;
+  NR=l?5:h<600?2:h<710?3:h<770?4:5;TK=true;tick();
+  while(NR>2&&over()){NR--;tick()}
+  if(over()){TK=false;tick()}
+  if(over()){NR=1;tick()}};
+addEventListener('resize',fit);document.fonts?.ready.then(fit);
+let PH=0,END=0,demoAt=0;
+setInterval(()=>{if(END&&!document.hidden)segs($('cs'),p2(Math.floor(Math.max(0,END-jst())/10)%100),'')},60);
+let dateKey='',rowKey='',calOff=0,dayKey='';
 function tick(){
   const n=jst(),d=new Date(n),day=Math.floor(n/DAY)*DAY;
   const cm=d.getUTCHours()*60+d.getUTCMinutes(),[oa,ob]=[C.ot,C.oe].map(v=>v.split(':').reduce((a,b)=>a*60+ +b,0));
   OT=oa<=ob?cm>=oa&&cm<ob:cm>=oa||cm<ob;
   document.documentElement.classList.toggle('ot',OT);
-  const nx=!OT&&C.look!=='lime';if(nx!==NX){NX=nx;document.documentElement.classList.toggle('nx',NX);wx()}
-  document.documentElement.classList.toggle('amber',NX&&C.look==='amber');
-  if(OT){const e=(cm-oa+1440)%1440;$('otd').textContent=`${d.getUTCMonth()+1}月${d.getUTCDate()}日 ${W[d.getUTCDay()]}曜日`;$('ots').textContent=C.ot+'〜';$('ote').textContent=`+${Math.floor(e/60)}:${p2(e%60)}`}
+  const lk=OT?'ot':C.look;if(lk!==LK){LK=lk;NX=lk==='tube'||lk==='amber';CY=lk==='cyber';const c=document.documentElement.classList;c.toggle('nx',NX);c.toggle('amber',lk==='amber');c.toggle('cy',CY);wx();setTimeout(fit)}
+  const dk=iso(n)+LK;if(dk!==dateKey){dateKey=dk;const e=$(OT?'otd':'date'),mo=d.getUTCMonth()+1,da=d.getUTCDate(),y=d.getUTCFullYear(),wd=W[d.getUTCDay()]+'曜日';
+    e.setAttribute('role','img');e.setAttribute('aria-label',`${y}年${mo}月${da}日${OT?' '+wd:''}`);
+    e.innerHTML=(OT?'':`<span class="y"><svg data-v="${y}"></svg></span>`)+`<svg data-v="${mo}"></svg><s>月</s><svg data-v="${da}"></svg><s>日</s>`+(OT?`<em>${wd}</em>`:'');
+    for(const v of e.querySelectorAll('svg'))(OT||NX?segs:CY?neon:dots)(v,v.dataset.v,'')}
+  if(OT){const e=(cm-oa+1440)%1440;$('ots').textContent=C.ot+'〜';$('ote').textContent=`+${Math.floor(e/60)}:${p2(e%60)}`}
   dots($('clk'),`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`,`${d.getUTCHours()}時${d.getUTCMinutes()}分`);
-  if(iso(n)!==dayKey){dayKey=iso(n);$('date').textContent=`${d.getUTCFullYear()}年${d.getUTCMonth()+1}月${d.getUTCDate()}日`;$('dow').textContent=W[d.getUTCDay()]+'曜日';cal();wx()}
+  if(iso(n)!==dayKey){dayKey=iso(n);$('dow').textContent=W[d.getUTCDay()]+'曜日';cal();wx()}
   let s=d.getUTCHours()<4?day-DAY:day,k,L,gone=false;
   const pick=()=>{k=offDay(s)?'ho':'wk';L=s+mins(C[k])*6e4};pick();
   if(n>=L){gone=true;s+=DAY;pick()}
   const r=Math.max(0,L-n),q=Math.ceil(r/1e3);
-  dots($('cd'),`${p2(Math.floor(q/3600))}:${p2(Math.floor(q/60)%60)}:${p2(q%60)}`,'終電まで'+left(r));
-  $('train').classList.toggle('hot',r<=(C.walk+30)*6e4);
+  // 終電までの残り時間で CAUTION → EVASION → ALERT と上がる
+  const lv=r/6e4-C.walk,dm=demoAt?Math.floor((Date.now()-demoAt)/4e3)+1:0;if(dm>3)demoAt=0;
+  const P=dm&&dm<4?dm:lv<=10?3:lv<=30?2:lv<=60?1:0,ms=P&&r<6e6;
+  if(P!==PH){const up=P>PH;PH=P;const t=$('train');P?t.dataset.p=P:delete t.dataset.p;$('ph').hidden=!P;$('pn').textContent=['','CAUTION','EVASION','ALERT'][P];$('pj').textContent=['','注意','警戒','危険'][P];
+    document.documentElement.classList.toggle('al',P===3);$('bang').classList.toggle('go',P===3&&up);setTimeout(fit)}
+  $('cs').toggleAttribute('hidden',!ms);$('cd').setAttribute('preserveAspectRatio',ms?'xMaxYMax':'xMidYMid');
+  END=ms?L:0;
+  dots($('cd'),ms?`${p2(Math.floor(r/6e4))}:${p2(Math.floor(r/1e3)%60)}`:`${p2(Math.floor(q/3600))}:${p2(Math.floor(q/60)%60)}:${p2(q%60)}`,'終電まで'+left(r),P?'p':'');
   $('pg').style.width=Math.min(100,Math.max(0,(n-s-240*6e4)/(L-s-240*6e4)*100))+'%';
-  const key=[Math.floor(n/6e4),s,JSON.stringify(C),NR].join();if(key===rowKey)return;rowKey=key;
+  const key=[Math.floor(n/6e4),s,JSON.stringify(C),NR,TK,LK].join();if(key===rowKey)return;rowKey=key;
   const lm=mins(C[k]),std=C[k]===DEF[k],go=L-C.walk*6e4;
   $('dia').textContent=k==='ho'?'土休日ダイヤ':'平日ダイヤ';
-  $('leave').innerHTML=`<span>${gone&&s>day-DAY&&d.getUTCHours()<4?'発車済み。次は ':'終電 '}${hm(lm)}発${std&&k==='wk'&&!gone?'（立川 0:49着）':''}</span><span>${n<go?`${hm(lm-C.walk)}までに出発`:`出発の目安（${hm(lm-C.walk)}）を過ぎました`}</span>`;
+  $('leave').innerHTML=`<span>${gone&&s>day-DAY&&d.getUTCHours()<4?'発車済み。次は ':'終電 '}${hm(lm)}発${std&&k==='wk'&&!gone?'（立川 0:49着）':''}</span><span>${n<go?`${hm(lm-C.walk)}までに出発`:`${hm(lm-C.walk)}の目安を超過`}</span>`;
   let a=T[k].map(x=>[x[0]*60+x[1],x[2],x[3]]).filter(x=>x[0]<lm);
   const m=T[k].find(x=>x[0]*60+x[1]===lm);a.push([lm,m?m[2]:'終電',m?m[3]:'立川方面']);
   a=a.filter(x=>s+x[0]*6e4>n).slice(-NR);
-  $('rows').innerHTML=a.map((x,i)=>`<tr${i===a.length-1?' class="z"':''}><td>${x[1]}</td><td>${x[2]}${i===a.length-1?' ＊終電':''}</td><td class="n">${hm(x[0])}</td><td class="n">${left(s+x[0]*6e4-n)}</td></tr>`).join('');
-  const tn=iso(s).slice(5)==='12-31'?'大晦日は終電後も三鷹乗換の臨時列車あり':iso(s)>='2027-03-13'?'ダイヤ改正後です。設定で時刻を確認':'';
-  $('tnote').textContent=tn;$('tnote').hidden=!tn;
+  const z=a[a.length-1];
+  $('rows').innerHTML=a.map(x=>`<tr${x===z?' class="z"':''}><td${/特快/.test(x[1])?' class="b"':''}>${x[1]}</td><td class="n v">${hm(x[0])}</td><td>${x[2]}${x===z?'<em>最終</em>':''}</td><td class="n">${left(s+x[0]*6e4-n).replace(/時間|分/g,"<i>$&</i>")}</td></tr>`).join('');
+  const tn=`立川方面の最終電車は ${hm(lm)}発 ${z[1]==='終電'?'':z[1]+' '}${z[2].replace('方面','')}行きです。`+(iso(s).slice(5)==='12-31'?'　大晦日は最終電車のあとも、三鷹乗り換えの臨時列車があります。':'')+(iso(s)>='2027-03-13'?'　ダイヤ改正後です。設定で時刻をご確認ください。':'　お乗り遅れのないようご注意ください。');
+  const te=$('tnote').firstChild;if(te.textContent!==tn){te.textContent=tn;te.style.animationDuration=Math.round(6+tn.length*.24)+'s'}
+  $('tnote').hidden=!TK;
   $('wat').textContent=wt(n)}
 
 /* カレンダー */
 function cal(){
   const n=new Date(jst()),y=n.getUTCFullYear(),m=n.getUTCMonth()+calOff,f=Date.UTC(y,m,1),b=new Date(f),c=new Date(Date.UTC(y,m+1,0)).getUTCDate(),t=iso(jst());
-  $('ym').textContent=`${b.getUTCFullYear()}/${b.getUTCMonth()+1}`;
-  const a=[...Array(b.getUTCDay()).fill('<td></td>')];
-  for(let i=0;i<c;i++){const x=f+i*DAY,k=iso(x),w=new Date(x).getUTCDay();
-    a.push(`<td class="${w===0||H[k]?'h ':''}${k===t?'t':''}"${k===t?' aria-current="date"':''}>${i+1}</td>`)}
-  while(a.length%7)a.push('<td></td>');let o='';for(let i=0;i<a.length;i+=7)o+='<tr>'+a.slice(i,i+7).join('')+'</tr>';
-  $('cal').innerHTML=o}
+  $('ym').innerHTML=`<b>${b.getUTCMonth()+1}</b><i>${b.getUTCFullYear()}<br>${'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')[b.getUTCMonth()]}</i>`;$('ym').setAttribute('aria-label',`${b.getUTCFullYear()}年${b.getUTCMonth()+1}月`);
+  const a=[],p=b.getUTCDay(),len=Math.ceil((p+c)/7)*7;
+  for(let i=0;i<len;i++){const x=f+(i-p)*DAY,k=iso(x),e=new Date(x).getUTCDate();
+    a.push(i<p||i>=p+c?`<td class="o" aria-hidden="true">${e}</td>`:`<td class="${i%7===0||H[k]?'h ':i%7===6?'s ':''}${H[k]?'H ':''}${k===t?'t':k<t?'q':''}"${H[k]?` title="${H[k]}"`:''}${k===t?' aria-current="date"':''}>${e}</td>`)}
+  let o='';for(let i=0;i<len;i+=7){const r=a.slice(i,i+7).join('');o+=`<tr${r.includes('aria-current')?' class="w"':''}>${r}</tr>`}
+  $('cal').innerHTML=o;setTimeout(fit)}
 $('pv').onclick=()=>{calOff--;cal()};$('nx').onclick=()=>{calOff++;cal()};$('td').onclick=()=>{calOff=0;cal()};
 
 /* 天気: 作成時の予報を内蔵し、Open-Meteoから30分ごとに取り直す */
@@ -231,7 +362,8 @@ function wx(){
   const n=jst(),t=iso(n),ds=X.days.filter(x=>x[0]>=t),d0=ds[0]&&ds[0][0]===t?ds[0]:null,fresh=n-X.at<3*36e5,c=fresh?X.c:d0&&d0[4];
   $('wi').innerHTML=c?icon(c):'';
   $('wn').innerHTML=c?`<b>${fresh?Math.round(X.t):d0[1]}℃</b><br>${IN[c]}${fresh?'':' 最高'}`:'要更新';
-  $('wd').innerHTML=ds.slice(0,5).map(x=>{const d=new Date(x[0]+'T00:00Z');return`<div>${x[0]===t?'今日':d.getUTCDate()+W[d.getUTCDay()]}<svg viewBox="0 0 8 8" role="img" aria-label="${IN[x[4]]}">${icon(x[4])}</svg><span>${x[1]}/${x[2]}</span><small>${x[3]}%</small></div>`}).join('');
+  const v=ds.slice(0,5),mx=Math.max(...v.map(x=>x[1])),mn=Math.min(...v.map(x=>x[2])),sp=Math.max(1,mx-mn);
+  $('wd').innerHTML=v.map(x=>{const d=new Date(x[0]+'T00:00Z'),w=x[0]===t?'今日':W[d.getUTCDay()];return`<div role="img" aria-label="${d.getUTCDate()}日 ${IN[x[4]]} 最高${x[1]}度 最低${x[2]}度 降水確率${x[3]}%">${w}<svg viewBox="0 0 8 8">${icon(x[4])}</svg><span class="rg"><i data-h="${x[1]}" data-l="${x[2]}" style="top:${(mx-x[1])/sp*100}%;bottom:${(x[2]-mn)/sp*100}%;min-height:3px"></i></span><u${x[3]>=50?' class="r"':''}>${x[3]}${x[3]===100?'':'%'}</u></div>`}).join('');
   if(X.om)$('wnote').innerHTML='<a href="https://open-meteo.com/" style="color:inherit">Weather data by Open-Meteo.com</a>（表示用に加工）';else $('wnote').textContent=X.src;$('wat').textContent=wt(n);}
 const URL_='https://api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.70&timezone=Asia%2FTokyo&forecast_days=7&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max';
 const code=c=>c<=1?'clear':c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain';
@@ -261,6 +393,7 @@ const fill=()=>{$('tWk').value=C.wk;$('tHo').value=C.ho;$('walk').value=C.walk;$
 const cfg=o=>{$('cfg').hidden=!o;$('cfgBtn').setAttribute('aria-expanded',o);$(o?'cfgX':'cfgBtn').focus({preventScroll:true})};$('cfgBtn').onclick=()=>cfg(true);$('cfgX').onclick=()=>cfg(false);addEventListener('keydown',e=>{if(e.key==='Escape')cfg(false)});
 const save=()=>{C={wk:$('tWk').value||C.wk,ho:$('tHo').value||C.ho,ot:$('tOt').value||C.ot,oe:$('tOe').value||C.oe,look:$('look').value,walk:Math.min(180,Math.max(0,Math.round(+$('walk').value||0)))};store.set('cfg',C);tick()};
 for(const i of['tWk','tHo','walk','tOt','tOe','look'])$(i).onchange=save;
+$('demo').onclick=()=>{cfg(false);demoAt=Date.now();tick()};
 $('reset').onclick=()=>{C={...DEF};store.set('cfg',C);fill();tick()};
 tick();setInterval(tick,250);
 }</script></body></html>
