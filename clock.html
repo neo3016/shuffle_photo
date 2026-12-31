@@ -140,6 +140,10 @@ select{font:inherit;font-size:16px;color:var(--g);background:var(--k);border:1px
 #bat.lo{color:#ffd23d}#bat.lo .c{animation:bl 2s steps(1) infinite}
 footer button[id]{padding:0 9px}footer .note[id]{padding:0 4px;line-height:1.2}
 @media(max-height:600px){.low .cal[class] td{height:17px;font-size:16px}.last[class]{padding-top:4px}footer button[id]{min-height:38px}}
+#bat[id]{grid-template-columns:auto auto;column-gap:8px;row-gap:2px;align-items:center;justify-items:start;font-size:16px;line-height:1.05}
+#bat #bp{grid-row:1/3;font-size:clamp(25px,7.4vw,32px);line-height:1;letter-spacing:-.02em}
+#bat .c{width:46px;height:18px}
+@media(max-height:600px){#bat #bp{font-size:24px}#bat .c[class]{width:34px;height:16px;padding:1px;gap:1px}#bat[id]{column-gap:5px;font-size:14px}footer[class],footer{gap:5px}footer button[id]{padding:0 5px}footer .note[id]{padding:0 0 0 2px;letter-spacing:-.03em}}
 </style></head><body><div id="app">
 <svg class="vh" aria-hidden="true"><defs>
 <pattern id="sl" width="4" height="1.6" patternUnits="userSpaceOnUse"><path d="M0 1.3h4" stroke="#030500" stroke-width=".45" stroke-opacity=".75"/></pattern>
@@ -226,7 +230,7 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <div id="wd"></div></section>
 </div></main>
 <div id="vg"></div><div id="bang" aria-hidden="true">!</div>
-<footer><button id="cfgBtn" aria-expanded="false" aria-controls="cfg">設定</button><button id="fs">全画面</button><div id="bat" role="img" hidden><span class="c"><i></i><i></i><i></i><i></i><i></i></span><span><b id="bp"></b> <span id="bs"></span></span></div><p class="note" id="wnote" aria-live="polite"></p></footer>
+<footer><button id="cfgBtn" aria-expanded="false" aria-controls="cfg">設定</button><button id="fs">全画面</button><div id="bat" role="img" hidden><b id="bp"></b><span class="c"><i></i><i></i><i></i><i></i><i></i></span><span id="bs"></span></div><p class="note" id="wnote" aria-live="polite"></p></footer>
 
 <style>
 #cfg{position:fixed;inset:0;margin:auto;width:min(94vw,400px);height:max-content;max-height:96%;overflow:auto;padding:0 12px 12px;display:grid;gap:8px;border:2px solid var(--g);z-index:2}#cfg[hidden]{display:none}
@@ -241,7 +245,7 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <label>新宿駅まで（分）<input id="walk" type="number" min="0" max="180" inputmode="numeric"></label>
 <label>時間外の開始<input id="tOt" type="time"></label>
 <label>時間外の終了<input id="tOe" type="time"></label>
-<p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。<br><span id="bn"></span></p>
+<p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。<br>天気はOpen-Meteoのデータを表示用に加工しています。<br><span id="bn"></span></p>
 <button id="demo">アラートを試す（12秒）</button>
 <button id="reset">初期値に戻す</button><button id="cfgX">閉じる</button></section>
 </div>
@@ -373,7 +377,7 @@ function wx(){setTimeout(fit);
   $('wn').innerHTML=c?`<b>${fresh?Math.round(X.t):d0[1]}℃</b><br>${IN[c]}${fresh?'':' 最高'}`:'要更新';
   const v=ds.slice(0,5),mx=Math.max(...v.map(x=>x[1])),mn=Math.min(...v.map(x=>x[2])),sp=Math.max(1,mx-mn);
   $('wd').innerHTML=v.map(x=>{const d=new Date(x[0]+'T00:00Z'),w=x[0]===t?'今日':W[d.getUTCDay()];return`<div role="img" aria-label="${d.getUTCDate()}日 ${IN[x[4]]} 最高${x[1]}度 最低${x[2]}度 降水確率${x[3]}%">${w}<svg viewBox="0 0 8 8">${icon(x[4])}</svg><span class="rg"><i data-h="${x[1]}" data-l="${x[2]}" style="top:${(mx-x[1])/sp*100}%;bottom:${(x[2]-mn)/sp*100}%;min-height:3px"></i></span><u${x[3]>=50?' class="r"':''}>${x[3]}${x[3]===100?'':'%'}</u></div>`}).join('');
-  if(X.om)$('wnote').innerHTML='<a href="https://open-meteo.com/" style="color:inherit">Weather data by Open-Meteo.com</a>（加工）';else $('wnote').textContent=X.src;$('wat').textContent=wt(n);}
+  if(X.om)$('wnote').innerHTML='<a href="https://open-meteo.com/" style="color:inherit">Weather data by Open-Meteo.com</a>';else $('wnote').textContent=X.src;$('wat').textContent=wt(n);}
 const URL_='https://api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.70&timezone=Asia%2FTokyo&forecast_days=7&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max';
 const code=c=>c<=1?'clear':c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain';
 let busy=false;
