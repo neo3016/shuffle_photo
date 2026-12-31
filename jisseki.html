@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>実績フォト</title>
+<meta name="description" content="写真の右上に実績名とトロフィーを入れるWebアプリ">
+<meta name="theme-color" content="#10201c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="実績フォト">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{color-scheme:dark;--bg:#10201c;--panel:#1b312b;--line:#47625a;--ink:#f3efe4;--sub:#b4c2bb;--dark:#0c1714;--gold:#e3b23c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#10201c}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding-bottom:40px}
+section,form{padding:0 16px}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:52px;padding:10px 14px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;cursor:pointer;width:100%}
+.main{background:var(--ink);color:var(--dark);border-color:var(--ink)}
+:focus-visible,input:focus-visible+.btn{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#pv{display:block;width:100%;aspect-ratio:16/10}
+@media(min-width:640px){#pv{border-radius:0 0 16px 16px}}
+label.t,legend{font-size:14px;color:var(--sub);padding:0;margin:18px 0 8px;display:block}
+#name{width:100%;height:54px;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+#name::placeholder{color:#8fa29a}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{margin-top:0}
+#ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#ranks button{flex-direction:column;gap:6px;padding:10px 2px;font-size:13px;border:2px solid transparent}
+#ranks button[aria-pressed=true]{border-color:var(--ink);background:#28453d}
+#ranks img{width:44px;height:44px}
+#shoot{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:20px}
+#shoot input{position:absolute;opacity:0;width:1px;height:1px}
+.busy{opacity:.55;pointer-events:none}
+#msg{margin:12px 0 0;min-height:1.5em;color:#ffd9a0;font-size:15px}
+</style>
+<canvas id="pv" role="img" aria-label="仕上がりのプレビュー"></canvas>
+<form id="f">
+<label class="t" for="name">実績名（30文字まで）</label>
+<input id="name" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="例：はじめての富士山登頂">
+<fieldset><legend>ランク</legend><div id="ranks"></div></fieldset>
+<div id="shoot">
+<div><input type="file" id="cam" accept="image/*" capture="environment"><label class="btn main" for="cam">写真を撮る</label></div>
+<div><input type="file" id="pick" accept="image/*"><label class="btn" for="pick">写真から選ぶ</label></div>
+</div>
+<p id="msg" role="status"></p>
+</form>
+<style>
+#log h2{font-size:22px;line-height:1.2;margin:20px 0 12px}
+#filter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#filter button{min-height:44px;padding:4px;font-size:14px;gap:5px;border-color:transparent}
+#filter button[aria-pressed=true]{border-color:var(--ink)}
+#filter img{width:22px;height:22px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#grid button{display:block;padding:0;border:0;overflow:hidden;text-align:left;font-weight:400}
+#grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:100% 0;background:#28453d}
+#grid b,#grid span{display:block;padding:8px 10px 0;overflow-wrap:anywhere;line-height:1.35}
+#grid span{padding:2px 10px 10px;color:var(--sub);font-size:13px}
+#none{color:var(--sub);margin:8px 0}
+</style>
+<section id="log"><h2>解除した実績</h2><div id="filter"></div><div id="grid"></div><p id="none">読み込んでいます…</p></section>
+</main>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog>div{max-width:560px;margin:auto;padding:12px 16px 32px;display:grid;gap:10px}
+#close{width:auto;min-height:44px;justify-self:end;padding:6px 16px}
+#photo{display:block;margin:auto;max-width:100%;max-height:60vh;border-radius:8px;-webkit-touch-callout:default}
+dialog p{margin:0}#state{color:var(--sub);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#del{background:none;border:0;color:var(--sub);font-weight:400;min-height:44px}
+</style>
+<dialog id="dlg" aria-label="実績の写真"><div>
+<button id="close" type="button">閉じる</button>
+<img id="photo" alt="">
+
+<p id="state" role="status"></p>
+<button id="retry" type="button" hidden>もう一度一覧に登録する</button>
+<button id="share" type="button" class="main" hidden>共有・写真に保存</button>
+<button id="save" type="button" class="main" hidden>画像ファイルを保存</button>
+<div class="two" id="links"><a class="btn" id="ig" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagramを開く</a><a class="btn" id="x" target="_blank" rel="noopener">Xを開く</a></div>
+<button id="copy" type="button">投稿文をコピー</button>
+<button id="del" type="button" hidden>この実績を削除</button>
+</div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i), INK='#0c1714';
+const FONT='"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif';
+const R=[
+ {en:'BRONZE',ja:'ブロンズ',l:'#f0b387',m:'#b8683a'},
+ {en:'SILVER',ja:'シルバー',l:'#f6f9fa',m:'#aeb9bf'},
+ {en:'GOLD',ja:'ゴールド',l:'#ffeba6',m:'#e3b23c'},
+ {en:'PLATINUM',ja:'プラチナ',l:'#f1eaff',m:'#a594e3'}];
+
+/* ---- バッジの描画（Android版と同じ寸法。短辺の1%を単位uとする） ---- */
+const metal=(c,x,y,X,Y,r)=>{const g=c.createLinearGradient(x,y,X,Y);g.addColorStop(0,R[r].l);g.addColorStop(1,R[r].m);return g};
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function cup(c,x,y,r,k){
+ const P=(a,b)=>[x+a*r,y+b*r], line=p=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(...P(...q)):c.moveTo(...P(...q)))};
+ c.fillStyle=c.strokeStyle=INK;c.lineJoin='miter';c.lineCap='butt';
+ line([[-.68,-1],[.68,-1],[.62,-.2]]);
+ c.quadraticCurveTo(...P(.52,.32),...P(.13,.44));
+ for(const q of [[.13,.68],[.5,.74],[.5,1],[-.5,1],[-.5,.74],[-.13,.68],[-.13,.44]])c.lineTo(...P(...q));
+ c.quadraticCurveTo(...P(-.52,.32),...P(-.62,-.2));c.closePath();c.fill();
+ c.lineWidth=.15*r;
+ for(const s of [-1,1]){line([[.6*s,-.76],[1.02*s,-.76],[.9*s,-.2],[.5*s,.06]]);c.stroke()}
+ const n=k+1,st=n>3?.25:.3;c.lineWidth=(n>3?.125:.15)*r;c.strokeStyle=R[k].l;
+ for(let i=0;i<n;i++){const v=-.28+(i-(n-1)/2)*st;line([[-.32,v+.1],[0,v-.1],[.32,v+.1]]);c.stroke()}
+}
+function badge(c,w,h,k,name){
+ const u=Math.min(w,h)/100,mg=4*u,bl=16*u,gap=2.4*u,pr=4.5*u,max=100*u-mg*2-bl-gap-pr;
+ const font=s=>c.font=`700 ${s}px ${FONT}`,W=t=>c.measureText(t).width;
+ const fit=(s,m)=>{let o='';for(const ch of s){if(o&&W(o+ch)>m)break;o+=ch}return o.length};
+ c.textBaseline='alphabetic';c.textAlign='left';
+ let z=5.2*u;font(z);while(W(name)>max&&z>4.2*u){z-=.1*u;font(z)}
+ let a=name,b='';
+ if(W(a)>max){z=4*u;font(z);if(W(a)>max){let q=fit(a,max);const sp=a.lastIndexOf(' ',q);if(sp>q/2)q=sp;b=a.slice(q).trim();a=a.slice(0,q).trim();if(W(b)>max)b=b.slice(0,fit(b,max-W('…')))+'…'}}
+ let tw=Math.max(W(a),b?W(b):0);
+ font(3.2*u);const rw=W(R[k].en),lg=1.6*u;tw=Math.max(tw,rw+lg+W('実績解除'));
+ const H=(b?18.5:14)*u,ri=w-mg,t=mg,bo=t+H,tx=ri-pr-tw,le=tx-gap-bl,co=2.4*u;
+ c.fillStyle=metal(c,le,t,le+bl,bo,k);rr(c,le,t,bl+4*u,H,co);c.fill();
+ c.fillStyle=INK;c.beginPath();c.moveTo(le+bl,t);c.lineTo(ri-co,t);c.quadraticCurveTo(ri,t,ri,t+co);c.lineTo(ri,bo-co);c.quadraticCurveTo(ri,bo,ri-co,bo);c.lineTo(le+bl-3*u,bo);c.closePath();c.fill();
+ cup(c,le+(bl-1.5*u)/2,t+H/2,5.4*u,k);
+ font(z);c.fillStyle='#fff';c.fillText(a,tx,t+6.6*u);if(b)c.fillText(b,tx,t+11.5*u);
+ font(3.2*u);c.fillStyle=R[k].l;c.fillText(R[k].en,tx,bo-2.7*u);c.fillStyle='#d5deda';c.fillText('実績解除',tx+rw+lg,bo-2.7*u);
+}
+R.forEach((r,k)=>{const v=document.createElement('canvas');v.width=v.height=132;const c=v.getContext('2d');c.fillStyle=metal(c,0,0,132,132,k);rr(c,2,2,128,128,38);c.fill();cup(c,66,66,42,k);r.icon=v.toDataURL()});
+
+/* ---- 入力とプレビュー ---- */
+let rank=0,filter=-1,items=[],cur=null,ready=false;
+const title=()=>$('name').value.trim();
+function preview(){
+ const v=$('pv'),w=v.clientWidth,h=v.clientHeight,d=Math.min(3,devicePixelRatio||1);if(!w)return;
+ v.width=w*d;v.height=h*d;const c=v.getContext('2d');c.scale(d,d);
+ const poly=(col,p)=>{c.fillStyle=col;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.fill()};
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5f93b4');g.addColorStop(.7,'#f3cfa4');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='#fff1cf';c.beginPath();c.arc(w*.17,h*.5,h*.085,0,7);c.fill();
+ poly('#a9a9ad',[[0,.72],[.14,.62],[.3,.7],[.52,.56],[.74,.68],[.9,.6],[1,.66],[1,1],[0,1]]);
+ poly('#50657a',[[.1,1],[.5,.4],[.56,.4],[1,.98],[1,1]]);
+ poly('#3b4d61',[[.53,.4],[.56,.4],[1,.98],[1,1],[.6,1],[.55,.7]]);
+ poly('#f6f3ee',[[.387,.57],[.5,.4],[.56,.4],[.69,.572],[.62,.55],[.585,.62],[.54,.54],[.49,.63],[.45,.55]]);
+ poly('#c5cfda',[[.53,.4],[.56,.4],[.69,.572],[.62,.55],[.585,.62],[.545,.55]]);
+ poly('#1d3a33',[[0,.84],[.22,.79],[.5,.9],[.78,.82],[1,.88],[1,1],[0,1]]);
+ badge(c,w,w*4/3,rank,title()||'実績名');
+}
+R.forEach((r,k)=>{const b=document.createElement('button');b.type='button';b.id='rank'+k;const i=new Image();i.src=r.icon;i.alt='';b.append(i,r.ja);b.onclick=()=>{rank=k;pick()};$('ranks').append(b)});
+function pick(){R.forEach((_,k)=>$('rank'+k).setAttribute('aria-pressed',k===rank));preview()}
+$('name').oninput=()=>{$('msg').textContent='';preview()};
+$('f').onsubmit=e=>{e.preventDefault();$('name').blur()};
+const ro=new ResizeObserver(preview);ro.observe($('pv'));
+
+/* ---- 撮影と合成 ---- */
+const load=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
+async function compose(file,k,name){
+ const u=URL.createObjectURL(file);
+ try{
+  const i=await load(u),s=Math.min(1,2560/Math.max(i.naturalWidth,i.naturalHeight));
+  const v=document.createElement('canvas');v.width=Math.round(i.naturalWidth*s);v.height=Math.round(i.naturalHeight*s);
+  const c=v.getContext('2d');c.drawImage(i,0,0,v.width,v.height);badge(c,v.width,v.height,k,name);
+  const b=await new Promise(y=>v.toBlob(y,'image/jpeg',.9));v.width=0;if(!b)throw Error('blob');return b;
+ }finally{URL.revokeObjectURL(u)}
+}
+for(const id of ['cam','pick']){
+ $(id).onclick=e=>{if(!title()){e.preventDefault();$('msg').textContent='先に実績名を入力してください。';$('name').focus()}};
+ $(id).onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const k=rank,name=title();$('msg').textContent='写真に実績を入れています…';$('shoot').classList.add('busy');
+  try{
+   const blob=await compose(file,k,name);
+   const it={rank:k,name,time:Date.now(),blob,buf:await blob.arrayBuffer(),local:URL.createObjectURL(blob)};
+   $('name').value='';$('msg').textContent='';preview();open(it);register(it);
+  }catch(_){$('msg').textContent='この写真を読み込めませんでした。別の写真で試してください。'}
+  $('shoot').classList.remove('busy');e.target.value='';
+ };
+}
+const say=(it,t,r)=>{it.note=t;it.fail=!!r;if(cur===it){$('state').textContent=t;$('retry').hidden=!r;$('del').hidden=!it.id}};
+async function register(it){
+ say(it,'一覧に登録しています…');
+ try{
+  const id='a'+it.time;
+  await store('readwrite',async s=>s.put({id,rank:it.rank,name:it.name,time:it.time,data:it.buf}));
+  it.id=id;navigator.storage?.persist?.().catch(()=>{});
+  if(!items.includes(it)){items.unshift(it);items.sort((a,b)=>b.time-a.time)}
+  ready=true;list();say(it,'一覧に登録しました。');
+ }catch(e){say(it,e&&e.name==='QuotaExceededError'?'保存容量がいっぱいです。古い実績を削除してからやり直してください。':'一覧に登録できませんでした。写真は共有ボタンから保存できます。',true)}
+}
+
+/* ---- 端末内の保存(IndexedDB)。写真は外部に送信しない ---- */
+const openDb=()=>new Promise((y,n)=>{const q=indexedDB.open('jisseki-photo',1);q.onupgradeneeded=()=>q.result.createObjectStore('items',{keyPath:'id'});q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)});
+async function store(mode,fn){
+ const d=await openDb();
+ try{return await new Promise((y,n)=>{const t=d.transaction('items',mode);let q;fn(t.objectStore('items')).then(x=>q=x,n);t.oncomplete=()=>y(q&&q.result);t.onerror=t.onabort=()=>n(t.error)})}
+ finally{d.close()}
+}
+
+/* ---- 写真の画面 ---- */
+const src=it=>it.local;
+const file=it=>new File([it.blob],'jisseki_'+it.time+'.jpg',{type:'image/jpeg'});
+const canShare=(()=>{try{return !!navigator.canShare?.({files:[new File(['x'],'a.jpg',{type:'image/jpeg'})]})}catch(_){return false}})();
+$('share').hidden=!canShare;$('save').hidden=canShare;$('links').hidden=canShare;
+const text=it=>`実績解除「${it.name}」（${R[it.rank].ja}）`;
+function open(it){
+ cur=it;$('photo').src=src(it);$('photo').alt=text(it);
+ $('state').textContent=it.note||'';$('retry').hidden=!it.fail;$('del').hidden=!it.id;$('del').textContent='この実績を削除';$('copy').textContent='投稿文をコピー';
+ $('x').href='https://x.com/intent/post?text='+encodeURIComponent(text(it));
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+$('close').onclick=()=>$('dlg').close();
+$('dlg').onclose=()=>{cur=null;$('photo').removeAttribute('src')};
+$('retry').onclick=()=>register(cur);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(cur));$('copy').textContent='コピーしました'}catch(_){$('state').textContent=text(cur)}};
+$('share').onclick=async()=>{
+ const it=cur;
+ try{await navigator.share({files:[file(it)]})}
+ catch(e){if(e.name!=='AbortError'&&cur===it)$('state').textContent='共有できませんでした。写真を長押しして保存してください。'}
+};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=src(cur);a.download='jisseki_'+cur.time+'.jpg';a.click()};
+$('del').onclick=async()=>{
+ const it=cur;
+ if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='もう一度押すと、写真ごと一覧から消えます';setTimeout(()=>{delete $('del').dataset.sure;$('del').textContent='この実績を削除'},4000);return}
+ try{await store('readwrite',async s=>s.delete(it.id));items=items.filter(i=>i!==it);if(cur===it)$('dlg').close();list();URL.revokeObjectURL(it.local)}
+ catch(_){$('state').textContent='削除できませんでした。もう一度試してください。'}
+};
+
+/* ---- 一覧 ---- */
+function list(){
+ const f=$('filter');f.replaceChildren();
+ for(let k=-1;k<4;k++){const b=document.createElement('button'),n=items.filter(i=>k<0||i.rank===k).length;b.type='button';b.setAttribute('aria-pressed',k===filter);
+  if(k<0)b.append('全部 '+n);else{const i=new Image();i.src=R[k].icon;i.alt=R[k].ja;b.append(i,String(n))}
+  b.onclick=()=>{filter=k;list()};f.append(b)}
+ const show=items.filter(i=>filter<0||i.rank===filter);
+ $('grid').replaceChildren(...show.map(it=>{
+  const b=document.createElement('button'),i=new Image(),t=document.createElement('b'),s=document.createElement('span'),d=new Date(it.time);
+  b.type='button';i.loading='lazy';i.src=src(it);i.alt='';t.textContent=it.name;s.textContent=`${R[it.rank].ja}　${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+  b.append(i,t,s);b.onclick=()=>open(it);return b}));
+ $('none').hidden=show.length>0;
+ if(ready)$('none').textContent=items.length?'このランクの実績はまだありません。':'まだ実績がありません。最初の1枚を撮ってみましょう。';
+}
+store('readonly',async s=>s.getAll()).then(a=>{
+ const known=new Set(items.map(i=>i.id));
+ for(const {data,...i} of a)if(R[i.rank]&&!known.has(i.id)){const blob=new Blob([data],{type:'image/jpeg'});items.push({...i,blob,local:URL.createObjectURL(blob)})}
+ items.sort((a,b)=>b.time-a.time);ready=true;list();
+}).catch(()=>{$('none').hidden=false;$('none').textContent='一覧を読み込めませんでした。プライベートブラウズでは使えないことがあります。'});
+list();pick();
+}
+</script></body></html>
