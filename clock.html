@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="終電クロック">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic&family=Chakra+Petch:wght@500&family=Zen+Kaku+Gothic+New:wght@500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E6%99%82%E9%96%93%E5%A4%96&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E6%99%82%E9%96%93%E5%A4%96%E4%BC%91%E6%86%A9%E4%B8%AD&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&text=ALERTVSIONCU!&display=swap">
 <style>
 :root{color-scheme:dark;--k:#000;--g:#b4ff00;--m:#8cc614;--d:#3f5a00;--f:#1c2900;--p:#0a0f00;--h:#a3e600}
@@ -144,6 +144,14 @@ footer button[id]{padding:0 9px}footer .note[id]{padding:0 4px;line-height:1.2}
 #bat #bp{grid-row:1/3;font-size:clamp(25px,7.4vw,32px);line-height:1;letter-spacing:-.02em}
 #bat .c{width:46px;height:18px}
 @media(max-height:600px){#bat #bp{font-size:24px}#bat .c[class]{width:34px;height:16px;padding:1px;gap:1px}#bat[id]{column-gap:5px;font-size:14px}footer[class],footer{gap:5px}footer button[id]{padding:0 5px}footer .note[id]{padding:0 0 0 2px;letter-spacing:-.03em}}
+:root.ot.rs{--k:#07030e;--g:#a4ff3a;--m:#bd97ff;--d:#54309a;--f:#1f0f3c;--p:#120824;--h:#1f0f3c;--hol:#ffab45;--sat:#a4ff3a}
+.rs .now[class]{border-color:#8f52ff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72.75' viewBox='0 0 42 72.75'%3E%3Cpath d='M21 0v12.1M21 12.1L0 24.25v24.25l21 12.12 21-12.12V24.25zM21 60.6v12.15' fill='none' stroke='%23402080' stroke-width='1.5'/%3E%3C/svg%3E") center/42px var(--k)}
+.rs .now[class]::before,.rs .now[class]::after{background:repeating-linear-gradient(-45deg,#8f52ff 0 12px,var(--k) 12px 24px)}
+.rs main section{border-color:#6a3dc4}
+.rs #alert span{background:#8f52ff;color:#fff}
+.rs #alert span.en{background:#ffab45;color:#1a0d00;animation:bl 2s steps(1) infinite}
+.rs #train .bar{background:#35196b;color:#fff}
+#cfg .rg2{display:flex;align-items:center;gap:6px}#cfg .rg2 input{width:6.9em;padding:0 4px}#cfg select{width:10.5em}
 </style></head><body><div id="app">
 <svg class="vh" aria-hidden="true"><defs>
 <pattern id="sl" width="4" height="1.6" patternUnits="userSpaceOnUse"><path d="M0 1.3h4" stroke="#030500" stroke-width=".45" stroke-opacity=".75"/></pattern>
@@ -166,7 +174,7 @@ footer button[id]{padding:0 9px}footer .note[id]{padding:0 4px;line-height:1.2}
 #alert span{display:block;background:var(--g);color:var(--k);padding:1px 8px}
 .ot #clk{margin-bottom:clamp(6px,1.2vh,12px)}
 </style>
-<section class="now" aria-label="現在時刻"><div id="alert"><b>時間外</b><p><i id="otd" style="font-style:normal"></i><span><i id="ots" style="font-style:normal"></i> <i id="ote" style="font-style:normal"></i></span></p></div><svg id="clk" role="img"></svg><div class="dt"><span id="date"></span><b id="dow"></b></div></section>
+<section class="now" aria-label="現在時刻"><div id="alert"><b id="otw">時間外</b><p><i id="otd" style="font-style:normal"></i><span><i id="ots" style="font-style:normal"></i> <i id="ote" style="font-style:normal"></i></span></p></div><svg id="clk" role="img"></svg><div class="dt"><span id="date"></span><b id="dow"></b></div></section>
 
 <style>
 .last{padding:clamp(6px,1.2vh,12px) 10px}
@@ -243,6 +251,7 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <label>平日の終電<input id="tWk" type="time"></label>
 <label>土休日の終電<input id="tHo" type="time"></label>
 <label>新宿駅まで（分）<input id="walk" type="number" min="0" max="180" inputmode="numeric"></label>
+<div class="rg2"><span style="flex:1">休憩</span><input id="tBs" type="time" aria-label="休憩の開始">〜<input id="tBe" type="time" aria-label="休憩の終了"></div>
 <label>時間外の開始<input id="tOt" type="time"></label>
 <label>時間外の終了<input id="tOe" type="time"></label>
 <p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。<br>天気はOpen-Meteoのデータを表示用に加工しています。<br><span id="bn"></span></p>
@@ -256,7 +265,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
 const DAY=864e5,jst=()=>Date.now()+9*36e5; // UTCゲッターで日本時間として読む
 
 /* 時間外モードの7セグ数字。ビット順は上,右上,右下,下,左下,左上,中 */
-let OT=false;
+let OT=false,RS=false;
 const S7=[63,6,91,79,102,109,125,7,127,111],SP=['M1.3 0h7.4l-1.9 1.9h-3.6z','M9 .4v8.2l-1 .3-1-1V2.4z','M9 9.4v8.2l-2-2v-5.5l1-1z','M1.3 18h7.4l-1.9-1.9h-3.6z','M1 9.4v8.2l2-2v-5.5l-1-1z','M1 .4v8.2l1 .3 1-1V2.4z','M2.3 9l1.1-1h3.2l1.1 1-1.1 1H3.4z'];
 function segs(el,s,label){let x=0,o='';
   for(const c of s){if(c===':'){o+=`<path class="on" transform="translate(${x})" d="M.4 4.6h2v2h-2zM.4 11.4h2v2h-2z"/>`;x+=4.4}
@@ -300,7 +309,7 @@ const offDay=t=>{const d=new Date(t),k=iso(t).slice(5);return d.getUTCDay()%6===
 // 立川に停まる終電間際の列車。分は運行日の0時から
 const T={wk:[[23,28,'中央特快','大月'],[23,32,'快速','豊田'],[23,38,'快速','豊田'],[23,42,'快速','青梅'],[23,48,'中央特快','高尾'],[23,51,'快速','高尾'],[23,55,'快速','豊田'],[24,0,'快速','高尾'],[24,5,'快速','豊田'],[24,11,'快速','豊田']],
 ho:[[23,25,'快速','大月'],[23,32,'快速','豊田'],[23,38,'快速','高尾'],[23,45,'快速','青梅'],[23,50,'快速','高尾'],[23,55,'快速','豊田'],[24,2,'快速','高尾'],[24,7,'快速','豊田'],[24,15,'快速','豊田']]};
-const DEF={wk:'00:11',ho:'00:15',walk:10,ot:'17:45',oe:'09:00',look:'cyber'};let C={...DEF,...store.get('cfg')};if(!['cyber','tube','amber','lime'].includes(C.look))C.look='cyber';
+const DEF={wk:'00:11',ho:'00:15',walk:10,ot:'17:45',oe:'09:00',look:'cyber',bs:'12:00',be:'13:00'};let C={...DEF,...store.get('cfg')};if(!['cyber','tube','amber','lime'].includes(C.look))C.look='cyber';
 const mins=s=>{const[h,m]=s.split(':').map(Number);return(h<4?h+24:h)*60+m};
 const hm=m=>Math.floor(m/60)%24+':'+p2(m%60);
 const left=ms=>{const m=Math.ceil(ms/6e4),h=Math.floor(m/60);return h?`${h}時間${p2(m%60)}分`:`${m}分`};
@@ -318,15 +327,17 @@ setInterval(()=>{if(END&&!document.hidden)segs($('cs'),p2(Math.floor(Math.max(0,
 let dateKey='',rowKey='',calOff=0,dayKey='';
 function tick(){
   const n=jst(),d=new Date(n),day=Math.floor(n/DAY)*DAY;
-  const cm=d.getUTCHours()*60+d.getUTCMinutes(),[oa,ob]=[C.ot,C.oe].map(v=>v.split(':').reduce((a,b)=>a*60+ +b,0));
-  OT=oa<=ob?cm>=oa&&cm<ob:cm>=oa||cm<ob;
+  const cm=d.getUTCHours()*60+d.getUTCMinutes(),[oa,ob,ba,be]=[C.ot,C.oe,C.bs,C.be].map(v=>v.split(':').reduce((a,b)=>a*60+ +b,0));
+  const within=(a,b)=>a<=b?cm>=a&&cm<b:cm>=a||cm<b;
+  OT=within(oa,ob);RS=!OT&&within(ba,be);if(RS)OT=true; // 休憩中は時間外と同じ画面を紫と緑で使う
   document.documentElement.classList.toggle('ot',OT);
-  const lk=OT?'ot':C.look;if(lk!==LK){LK=lk;NX=lk==='tube'||lk==='amber';CY=lk==='cyber';const c=document.documentElement.classList;c.toggle('nx',NX);c.toggle('amber',lk==='amber');c.toggle('cy',CY);wx();setTimeout(fit)}
+  const lk=RS?'rs':OT?'ot':C.look;if(lk!==LK){LK=lk;NX=lk==='tube'||lk==='amber';CY=lk==='cyber';const c=document.documentElement.classList;c.toggle('nx',NX);c.toggle('amber',lk==='amber');c.toggle('cy',CY);c.toggle('rs',RS);$('otw').textContent=RS?'休憩中':'時間外';$('ots').parentNode.className='';wx();setTimeout(fit)}
   const dk=iso(n)+LK;if(dk!==dateKey){dateKey=dk;const e=$(OT?'otd':'date'),mo=d.getUTCMonth()+1,da=d.getUTCDate(),y=d.getUTCFullYear(),wd=W[d.getUTCDay()]+'曜日';
     e.setAttribute('role','img');e.setAttribute('aria-label',`${y}年${mo}月${da}日${OT?' '+wd:''}`);
     e.innerHTML=(OT?'':`<span class="y"><svg data-v="${y}"></svg></span>`)+`<svg data-v="${mo}"></svg><s>月</s><svg data-v="${da}"></svg><s>日</s>`+(OT?`<em>${wd}</em>`:'');
     for(const v of e.querySelectorAll('svg'))(OT||NX?segs:CY?neon:dots)(v,v.dataset.v,'')}
-  if(OT){const e=(cm-oa+1440)%1440;$('ots').textContent=C.ot+'〜';$('ote').textContent=`+${Math.floor(e/60)}:${p2(e%60)}`}
+  if(RS){const z=((be-cm+1440)%1440)*60-d.getUTCSeconds();$('ots').textContent='〜'+C.be;$('ote').textContent=`残り${Math.floor(z/60)}:${p2(z%60)}`;$('ots').parentNode.className=z<=300?'en':''}
+  else if(OT){const e=(cm-oa+1440)%1440;$('ots').textContent=C.ot+'〜';$('ote').textContent=`+${Math.floor(e/60)}:${p2(e%60)}`}
   dots($('clk'),`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`,`${d.getUTCHours()}時${d.getUTCMinutes()}分`);
   if(iso(n)!==dayKey){dayKey=iso(n);$('dow').textContent=W[d.getUTCDay()]+'曜日';cal();wx()}
   let s=d.getUTCHours()<4?day-DAY:day,k,L,gone=false;
@@ -409,10 +420,10 @@ document.addEventListener('visibilitychange',stale);
     else{const f=E.requestFullscreen||E.webkitRequestFullscreen;if(!f)return tell();await f.call(E,{navigationUI:'hide'})}}catch{tell()}};
   for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{b.textContent=on()?'解除':'全画面'})}
 
-const fill=()=>{$('tWk').value=C.wk;$('tHo').value=C.ho;$('walk').value=C.walk;$('tOt').value=C.ot;$('tOe').value=C.oe;$('look').value=C.look};fill();
+const fill=()=>{$('tWk').value=C.wk;$('tHo').value=C.ho;$('walk').value=C.walk;$('tOt').value=C.ot;$('tOe').value=C.oe;$('look').value=C.look;$('tBs').value=C.bs;$('tBe').value=C.be};fill();
 const cfg=o=>{$('cfg').hidden=!o;$('cfgBtn').setAttribute('aria-expanded',o);$(o?'cfgX':'cfgBtn').focus({preventScroll:true})};$('cfgBtn').onclick=()=>cfg(true);$('cfgX').onclick=()=>cfg(false);addEventListener('keydown',e=>{if(e.key==='Escape')cfg(false)});
-const save=()=>{C={wk:$('tWk').value||C.wk,ho:$('tHo').value||C.ho,ot:$('tOt').value||C.ot,oe:$('tOe').value||C.oe,look:$('look').value,walk:Math.min(180,Math.max(0,Math.round(+$('walk').value||0)))};store.set('cfg',C);tick()};
-for(const i of['tWk','tHo','walk','tOt','tOe','look'])$(i).onchange=save;
+const save=()=>{C={wk:$('tWk').value||C.wk,ho:$('tHo').value||C.ho,ot:$('tOt').value||C.ot,oe:$('tOe').value||C.oe,look:$('look').value,bs:$('tBs').value||C.bs,be:$('tBe').value||C.be,walk:Math.min(180,Math.max(0,Math.round(+$('walk').value||0)))};store.set('cfg',C);tick()};
+for(const i of['tWk','tHo','walk','tOt','tOe','look','tBs','tBe'])$(i).onchange=save;
 $('demo').onclick=()=>{cfg(false);demoAt=Date.now();tick()};
 $('reset').onclick=()=>{C={...DEF};store.set('cfg',C);fill();tick()};
 tick();setInterval(tick,250);
