@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="終電クロック">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic&family=Chakra+Petch:wght@500&family=Zen+Kaku+Gothic+New:wght@500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E6%99%82%E9%96%93%E5%A4%96%E4%BC%91%E6%86%A9%E4%B8%AD&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic&family=Chakra+Petch:wght@500&family=B612&family=Zen+Kaku+Gothic+New:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E5%A4%9A%E5%BF%99%E6%99%AE%E9%80%9A%E4%BD%99%E8%A3%95%E6%99%82%E9%96%93%E5%A4%96%E4%BC%91%E6%86%A9%E4%B8%AD&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&text=ALERTVSIONCU!&display=swap">
 <style>
 :root{color-scheme:dark;--k:#000;--g:#b4ff00;--m:#8cc614;--d:#3f5a00;--f:#1c2900;--p:#0a0f00;--h:#a3e600}
@@ -152,6 +152,96 @@ footer button[id]{padding:0 9px}footer .note[id]{padding:0 4px;line-height:1.2}
 .rs #alert span.en{background:#ffab45;color:#1a0d00;animation:bl 2s steps(1) infinite}
 .rs #train .bar{background:#35196b;color:#fff}
 #cfg .rg2{display:flex;align-items:center;gap:6px}#cfg .rg2 input{width:6.9em;padding:0 4px}#cfg select{width:10.5em}
+main .now[class]{position:relative}
+.now #clk{width:calc(100% - 56px)}.now .dt[class],.now #alert{margin-right:54px}
+.now .dt[class]{font-size:clamp(20px,min(7vw,4.5vh),36px);gap:6px}.cy .now .dt b{padding-inline:12px}
+#alert #otd{font-size:clamp(17px,min(5.1vw,3.6vh),26px)}
+#tw{position:absolute;right:10px;top:13px;bottom:11px;width:44px;display:flex;flex-direction:column;z-index:1;border-radius:9px 9px 3px 3px}
+.ot #tw{top:20px;bottom:19px;right:9px}
+#tw::before,#tw::after{content:"";flex:none;background:linear-gradient(90deg,#1b1d20,#8d949b 35%,#3a3f44 65%,#15171a)}
+#tw::before{height:6px;border-radius:9px 9px 0 0}#tw::after{height:8px;margin:0 -5px;border-radius:2px}
+#tw button[id]{flex:1;min-height:0;padding:0;border:0;border-bottom:2px solid #0b0c0d;border-radius:0;position:relative;overflow:hidden;font:14px/1 DotGothic16,"MS Gothic",monospace;color:#ffffffb0;background:linear-gradient(90deg,#000b,#0000 30%,#ffffff2e 40%,#0000 55%,#000b),color-mix(in srgb,var(--c) 26%,#08090a)}
+#l3{--c:#ff2a1e}#l2{--c:#ffc400}#l1{--c:#1fe05a}
+#tw button[aria-pressed=true]{color:#000;background:linear-gradient(90deg,#0006,#0000 28%,#ffffffd0 44%,#ffffff60 58%,#0000 74%,#0006),var(--c)}
+#tw button[aria-pressed=true] span{position:relative;z-index:1}
+#tw[data-l="3"]{box-shadow:0 0 26px 5px #ff2a1ea0,0 0 90px 26px #ff2a1e50}#tw[data-l="2"]{box-shadow:0 0 24px 4px #ffc40090,0 0 80px 20px #ffc40038}#tw[data-l="1"]{box-shadow:0 0 24px 4px #1fe05a80,0 0 80px 20px #1fe05a30}
+#l3[aria-pressed=true]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#50000058 0 32%,#ffffffc0 50%,#50000058 68% 100%) 0 0/300% 100%;animation:ro 1.5s linear infinite}
+@keyframes ro{from{background-position:150% 0}to{background-position:0 0}}
+@media(orientation:landscape) and (min-width:560px){.now .dt[class]{font-size:clamp(18px,3.1vw,34px)}#alert #otd{font-size:clamp(16px,2.3vw,24px)}main .now[class]{min-height:124px}}
+#big{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;overflow:hidden;background:var(--c);color:var(--t);font-family:DotGothic16,"MS Gothic","Osaka-Mono",monospace;font-weight:400;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+#big[hidden]{display:none}
+#big[data-l="3"]{--c:#d81206;--t:#fff;--e:#5a0300;--w:#ff8a70}#big[data-l="2"]{--c:#ffc400;--t:#1a1200;--e:#a86a00;--w:#fff0a8}#big[data-l="1"]{--c:#19d254;--t:#001c08;--e:#04702a;--w:#b4ffc8}
+#big::before{content:"";position:absolute;left:50%;top:44%;width:200vmax;height:200vmax;margin:-100vmax;background:radial-gradient(circle,var(--w) 0,transparent 34%,var(--e) 72%);opacity:.75}
+#big[data-l="3"]::before{background:conic-gradient(var(--e),transparent 18%,var(--w) 25%,transparent 32%,var(--e) 50%,transparent 68%,var(--w) 75%,transparent 82%,var(--e));animation:tn 4s linear infinite}
+@keyframes tn{to{transform:rotate(1turn)}}
+#big::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 10px,#0000001c 15px,#ffffff24 19px,#0000 22px)}
+#big>*{position:relative;z-index:1}
+#big .tp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:clamp(17px,4.6vw,26px)}#bt{font-size:clamp(30px,10vw,54px);line-height:1}
+#big .wd{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;min-height:0}
+#bw{font:800 min(43vw,36vh)/1.05 "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:-.03em;white-space:nowrap}
+#bm{font-size:clamp(18px,min(5.6vw,6vh),38px);margin-top:.5em}
+#big[data-l="3"] .wd,#big[data-l="3"] .tp{text-shadow:0 2px 10px #4a0200}
+#big .ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;width:100%;margin:auto}
+#big button[id]{min-height:48px;padding:0 4px;border:2px solid #0008;border-radius:6px;background:#0b0c0dd9;color:#fff;font:17px/1.2 DotGothic16,"MS Gothic",monospace;clip-path:none}
+#big button[aria-pressed=true]{background:var(--t);color:var(--c);border-color:var(--t)}
+#big #bx{grid-column:1/-1}
+@media(orientation:landscape) and (max-height:480px){#big .ct{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}#big #bx{grid-column:auto}}
+#board td.k-c,#train #board tr.z td.k-c{color:#57b6ff}#board td.k-o,#train #board tr.z td.k-o{color:#5dff9a}#board td.k-t,#train #board tr.z td.k-t{color:#d9a2ff}#board td.k-x{color:#ff6250}#board td.k-h{color:#ffe34d}
+.nolamp #tw{display:none}.nolamp .now #clk{width:100%}.nolamp .now .dt[class],.nolamp .now #alert{margin-right:0}
+.nolamp .now .dt[class]{font-size:clamp(23px,min(8vw,4.7vh),40px)}.nolamp #alert #otd{font-size:clamp(20px,min(6.2vw,3.8vh),30px)}
+@media(orientation:landscape) and (min-width:560px){.nolamp .now .dt[class]{font-size:clamp(20px,3.6vw,38px)}.nolamp #alert #otd{font-size:clamp(17px,2.7vw,27px)}}
+#cdw #cd[id]{height:clamp(32px,12vh - 29px,68px)}#cdw #cs{height:clamp(18px,7vh - 20px,38px)}
+.low .cal[class] td{height:clamp(17px,2.6vh,34px)}
+@media(max-height:600px){.last[class]{padding-bottom:3px}#ph{padding-block:1px}#ph b{font-size:36px}}
+@media(orientation:landscape) and (min-width:560px){#cdw #cd[id]{height:clamp(30px,13vh,68px)}}
+@media(orientation:landscape) and (max-height:420px){main .now[class]{min-height:112px}#train .bar span:first-child[class],#train .bar span:first-child{font-size:16px}#train .last{padding:3px 8px}}
+:root.tm{--k:#090706;--g:#ffb64a;--m:#d9a45a;--d:#5d4a30;--f:#21180c;--p:#120d08;--h:#21180c;--hol:#ff7a63;--sat:#6dff8e}
+:root.sh{--k:#010a05;--g:#86ffb4;--m:#56c987;--d:#1f6039;--f:#08260f;--p:#04160a;--h:#08260f;--hol:#eafff1;--sat:#86ffb4}
+:root.jt{--k:#090c0e;--g:#e6f3ea;--m:#a5bcae;--d:#4a5861;--f:#1c252b;--p:#11171b;--h:#1c252b;--hol:#ff9566;--sat:#84ccff;--n2:#4dff88;--n4:#dcffe7}
+/* 時間旅行車の計器盤 */
+.tm body{font-family:"Chakra Petch","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-weight:500;background:repeating-linear-gradient(90deg,#26282b 0 1px,#2f3236 1px 3px)}
+.tm main section,.tm #cfg{border:3px solid;border-color:#8d9399 #5b6066 #43474c #7a8086;border-radius:4px}
+.tm .now[class]{background:repeating-linear-gradient(90deg,#4b4f54 0 1px,#585d62 1px 3px)}
+.tm #clk,.tm #train:not([data-p]) #cd{background:#050302;border:2px solid #17181a;border-radius:3px;padding:4px 6px;box-shadow:inset 0 0 12px #000}
+.tm #clk{color:#45ff78}.tm #clk .off{fill:#0b2413}.tm #train:not([data-p]) #cd{color:#ff4433}.tm #train:not([data-p]) #cd .off{fill:#2c0a06}
+.tm .now .dt[class]{background:#050302;border:2px solid #17181a;border-radius:3px;padding:3px 4px 3px 9px;margin-top:5px}
+.tm .dt b,.tm #train .bar span:first-child{background:linear-gradient(#d3241a,#a4130b);color:#fff;border-radius:2px;box-shadow:0 1px 0 #0009}
+.tm .dt b{font-size:.84em}.tm #train .bar span:first-child{padding:1px 10px}
+.tm .bar{background:repeating-linear-gradient(90deg,#3b3f43 0 1px,#45494e 1px 3px);color:#ffe2b0}
+.tm .pg i{background:linear-gradient(90deg,#7a3c00,#ffb64a 82%,#fff6d8)}
+.tm footer button[id]{background:linear-gradient(#54595f,#35393d);color:#fff;border-color:#8d9399 #26282b #26282b #8d9399}
+/* 貨物宇宙船の端末 */
+.sh body{text-shadow:0 0 7px #35d77a90}
+.sh body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,#00000038 0 1px,#0000 1px 3px),radial-gradient(ellipse at center,#0000 68%,#0007);animation:fl 5s steps(1) infinite}
+@keyframes fl{0%,91%,96%,100%{opacity:1}92%{opacity:.7}94%{opacity:.9}}
+.sh main section{border-color:var(--d);border-radius:12px;overflow:hidden}
+.sh .now[class]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150' preserveAspectRatio='xMidYMax slice' fill='none' stroke='%2314502d' stroke-width='1.3'%3E%3Cpath d='M157.2 136.1A45 45 0 0 1 242.8 136.1'/%3E%3Cpath d='M114.4 122.2A90 90 0 0 1 285.6 122.2'/%3E%3Cpath d='M71.6 108.3A135 135 0 0 1 328.4 108.3'/%3E%3Cpath d='M28.8 94.4A180 180 0 0 1 371.2 94.4'/%3E%3Cpath d='M228.5 140.7L380.7 91.3'/%3E%3Cpath d='M224.3 132.4L353.7 38.3'/%3E%3Cpath d='M217.6 125.7L311.7 -3.7'/%3E%3Cpath d='M209.3 121.5L258.7 -30.7'/%3E%3Cpath d='M200.0 120.0L200.0 -40.0'/%3E%3Cpath d='M190.7 121.5L141.3 -30.7'/%3E%3Cpath d='M182.4 125.7L88.3 -3.7'/%3E%3Cpath d='M175.7 132.4L46.3 38.3'/%3E%3Cpath d='M171.5 140.7L19.3 91.3'/%3E%3Cpath d='M367.4 95.6L375.0 93.1'/%3E%3Cpath d='M363.2 84.1L370.6 81.1'/%3E%3Cpath d='M358.2 72.8L365.4 69.3'/%3E%3Cpath d='M352.4 62.0L359.3 58.0'/%3E%3Cpath d='M345.9 51.6L352.5 47.1'/%3E%3Cpath d='M338.7 41.6L345.0 36.7'/%3E%3Cpath d='M330.8 32.2L336.7 26.9'/%3E%3Cpath d='M322.3 23.4L327.8 17.6'/%3E%3Cpath d='M313.1 15.2L318.3 9.0'/%3E%3Cpath d='M303.5 7.6L308.2 1.1'/%3E%3Cpath d='M293.3 0.7L297.5 -6.0'/%3E%3Cpath d='M282.6 -5.4L286.4 -12.5'/%3E%3Cpath d='M271.6 -10.8L274.8 -18.1'/%3E%3Cpath d='M260.2 -15.4L262.9 -22.9'/%3E%3Cpath d='M248.5 -19.2L250.7 -26.9'/%3E%3Cpath d='M236.6 -22.2L238.3 -30.0'/%3E%3Cpath d='M224.5 -24.3L225.6 -32.2'/%3E%3Cpath d='M212.3 -25.6L212.8 -33.6'/%3E%3Cpath d='M200.0 -26.0L200.0 -34.0'/%3E%3Cpath d='M187.7 -25.6L187.2 -33.6'/%3E%3Cpath d='M175.5 -24.3L174.4 -32.2'/%3E%3Cpath d='M163.4 -22.2L161.7 -30.0'/%3E%3Cpath d='M151.5 -19.2L149.3 -26.9'/%3E%3Cpath d='M139.8 -15.4L137.1 -22.9'/%3E%3Cpath d='M128.4 -10.8L125.2 -18.1'/%3E%3Cpath d='M117.4 -5.4L113.6 -12.5'/%3E%3Cpath d='M106.7 0.7L102.5 -6.0'/%3E%3Cpath d='M96.5 7.6L91.8 1.1'/%3E%3Cpath d='M86.9 15.2L81.7 9.0'/%3E%3Cpath d='M77.7 23.4L72.2 17.6'/%3E%3Cpath d='M69.2 32.2L63.3 26.9'/%3E%3Cpath d='M61.3 41.6L55.0 36.7'/%3E%3Cpath d='M54.1 51.6L47.5 47.1'/%3E%3Cpath d='M47.6 62.0L40.7 58.0'/%3E%3Cpath d='M41.8 72.8L34.6 69.3'/%3E%3Cpath d='M36.8 84.1L29.4 81.1'/%3E%3Cpath d='M32.6 95.6L25.0 93.1'/%3E%3C/svg%3E") center bottom/cover,radial-gradient(ellipse at 50% 100%,#0a3a1d,#010a05 78%)}
+.sh .now::before{content:"";position:absolute;left:50%;bottom:0;width:130%;aspect-ratio:1;margin:0 0 -65% -65%;border-radius:50%;border:3px solid #86ffb4;box-shadow:0 0 18px #35d77a,inset 0 0 26px #35d77a80;animation:pg 2.6s ease-out infinite}
+@keyframes pg{from{transform:scale(.06);opacity:.75}80%,to{transform:scale(1);opacity:0}}
+.sh .now::after{content:"";position:absolute;left:69%;top:38%;width:9px;height:9px;border-radius:50%;background:#eafff1;box-shadow:0 0 12px 4px #86ffb4,-58px 26px 0 -2px #86ffb4;animation:pu 2.6s ease-in-out infinite}
+.sh .now>*{position:relative;z-index:1}.sh .now #tw{position:absolute}
+.sh .now .dt b,.sh .cal .t{border-radius:3px;text-shadow:none}
+.sh #train .bar{background:var(--g);color:var(--k);text-shadow:none}
+.sh #wd .rg i{width:14px;margin-left:-7px}
+/* 戦闘機の計器盤 */
+.jt body{font-family:B612,"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#14191d}
+.jt main section,.jt #cfg{border:2px solid;border-color:#66737c #2b343a #222a2f #56636b;border-radius:9px;overflow:hidden;background:linear-gradient(160deg,#20282e,#12181c)}
+.jt .now[class]{background:#14487a;overflow:hidden}
+.jt .now::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' preserveAspectRatio='xMidYMid slice'%3E%3Cpath fill='%2314487a' d='M0 0h600v300H0z'/%3E%3Cpath fill='%232a74b4' d='M0 220h600v80H0z' opacity='.55'/%3E%3Cpath fill='%235a3a1a' d='M0 300h600v300H0z'/%3E%3Cpath fill='%237d5426' d='M0 300h600v60H0z' opacity='.6'/%3E%3Cg stroke='%23fff' stroke-opacity='.55' stroke-width='2'%3E%3Cpath d='M254 180h92'/%3E%3Cpath d='M276 200h48'/%3E%3Cpath d='M254 220h92'/%3E%3Cpath d='M276 240h48'/%3E%3Cpath d='M254 260h92'/%3E%3Cpath d='M276 280h48'/%3E%3Cpath d='M276 320h48'/%3E%3Cpath d='M254 340h92'/%3E%3Cpath d='M276 360h48'/%3E%3Cpath d='M254 380h92'/%3E%3Cpath d='M276 400h48'/%3E%3Cpath d='M254 420h92'/%3E%3C/g%3E%3Cpath d='M0 300h600' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/cover;animation:bk 16s ease-in-out infinite alternate}
+@keyframes bk{0%{transform:rotate(-5deg) translateY(-7px)}45%{transform:rotate(2deg) translateY(5px)}100%{transform:rotate(6deg) translateY(-2px)}}
+.jt .now::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2px;background:linear-gradient(90deg,#ffc42e 0 7%,#0000 7% 93%,#ffc42e 93%)}
+.nolamp.sh #clk,.sh #cd{padding-inline:8px}
+.jt .now>*{position:relative;z-index:1}.jt .now #tw{position:absolute}
+.jt #clk{color:#8dffae}.jt #train:not([data-p]) #cd{color:#ffc42e}
+.jt .now .dt[class]{text-shadow:none}.jt #date{background:#060a0ccc;border:1px solid #8dffae80;border-radius:3px;padding:2px 8px;color:#8dffae}
+.jt .dt b,.jt .cal .t{background:#ffc42e;color:#120c00;border-radius:3px}
+.jt .bar{background:linear-gradient(#36424a,#232c32)}
+.jt #train .bar span:first-child{color:#fff}
+.jt .pg{height:13px;border-color:#66737c;background:repeating-linear-gradient(90deg,#a5bcae 0 1px,#0000 1px 4%)}.jt .pg i{background:linear-gradient(90deg,#1f7a3f80,#4dff8890);border-right:3px solid #ffc42e}
+.jt .cal tr.w td:first-child{box-shadow:inset 3px 0 #ffc42e}
+.jt #wd .rg i{background:repeating-linear-gradient(0deg,#4dff88 0 2px,#0000 2px 5px);border-inline:1px solid #4dff88}
+.jt footer button[id]{background:linear-gradient(#3a464e,#1c2429);border:2px solid;border-color:#66737c #14191d #14191d #66737c;border-radius:5px}
+.jt #date svg{height:1.14em}
 </style></head><body><div id="app">
 <svg class="vh" aria-hidden="true"><defs>
 <pattern id="sl" width="4" height="1.6" patternUnits="userSpaceOnUse"><path d="M0 1.3h4" stroke="#030500" stroke-width=".45" stroke-opacity=".75"/></pattern>
@@ -174,7 +264,7 @@ footer button[id]{padding:0 9px}footer .note[id]{padding:0 4px;line-height:1.2}
 #alert span{display:block;background:var(--g);color:var(--k);padding:1px 8px}
 .ot #clk{margin-bottom:clamp(6px,1.2vh,12px)}
 </style>
-<section class="now" aria-label="現在時刻"><div id="alert"><b id="otw">時間外</b><p><i id="otd" style="font-style:normal"></i><span><i id="ots" style="font-style:normal"></i> <i id="ote" style="font-style:normal"></i></span></p></div><svg id="clk" role="img"></svg><div class="dt"><span id="date"></span><b id="dow"></b></div></section>
+<section class="now" aria-label="現在時刻"><div id="alert"><b id="otw">時間外</b><p><i id="otd" style="font-style:normal"></i><span><i id="ots" style="font-style:normal"></i> <i id="ote" style="font-style:normal"></i></span></p></div><div id="tw" role="group" aria-label="忙しさランプ"><button id="l3" aria-pressed="false"><span>多忙</span></button><button id="l2" aria-pressed="false"><span>普通</span></button><button id="l1" aria-pressed="false"><span>余裕</span></button></div><svg id="clk" role="img"></svg><div class="dt"><span id="date"></span><b id="dow"></b></div></section>
 
 <style>
 .last{padding:clamp(6px,1.2vh,12px) 10px}
@@ -237,6 +327,8 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 <div class="wx"><svg id="wi" viewBox="0 0 8 8"></svg><div id="wn"></div><button id="wup" hidden>更新</button></div>
 <div id="wd"></div></section>
 </div></main>
+<div id="big" role="dialog" aria-label="忙しさランプ" hidden><div class="tp"><span id="bt"></span><span id="bl"></span></div><div class="wd"><div id="bw"></div><div id="bm"></div></div>
+<div class="ct"><button id="b3">多忙</button><button id="b2">普通</button><button id="b1">余裕</button><button id="b0">消灯</button><button id="bx">時計に戻る</button></div></div>
 <div id="vg"></div><div id="bang" aria-hidden="true">!</div>
 <footer><button id="cfgBtn" aria-expanded="false" aria-controls="cfg">設定</button><button id="fs">全画面</button><div id="bat" role="img" hidden><b id="bp"></b><span class="c"><i></i><i></i><i></i><i></i><i></i></span><span id="bs"></span></div><p class="note" id="wnote" aria-live="polite"></p></footer>
 
@@ -247,14 +339,17 @@ footer button{min-height:40px;flex:none}footer .note{flex:1}
 #cfg input{font-size:16px;width:8.5em;padding:0 8px}
 </style>
 <section id="cfg" hidden aria-label="設定"><h2>設定</h2>
-<label>昼の見た目<select id="look"><option value="cyber">サイバーパンク</option><option value="tube">黄緑ニキシー</option><option value="amber">橙ニキシー</option><option value="lime">黄緑ドット</option></select></label>
+<label>昼の見た目<select id="look"><option value="cyber">サイバーパンク</option><option value="tube">黄緑ニキシー</option><option value="amber">橙ニキシー</option><option value="lime">黄緑ドット</option><option value="time">タイムマシン</option><option value="ship">宇宙船の端末</option><option value="jet">戦闘機の計器</option></select></label>
+<label>時間外・休憩の画面<select id="auto"><option value="on">自動で切替</option><option value="off">使わない</option></select></label>
 <label>平日の終電<input id="tWk" type="time"></label>
 <label>土休日の終電<input id="tHo" type="time"></label>
 <label>新宿駅まで（分）<input id="walk" type="number" min="0" max="180" inputmode="numeric"></label>
 <div class="rg2"><span style="flex:1">休憩</span><input id="tBs" type="time" aria-label="休憩の開始">〜<input id="tBe" type="time" aria-label="休憩の終了"></div>
 <label>時間外の開始<input id="tOt" type="time"></label>
 <label>時間外の終了<input id="tOe" type="time"></label>
-<p class="note">終電は2026年12月時点の時刻。運休や遅れは反映されません。<br>天気はOpen-Meteoのデータを表示用に加工しています。<br><span id="bn"></span></p>
+<label>特急も表示<select id="exp"><option value="off">しない</option><option value="on">する（要特急券）</option></select></label>
+<label>忙しさランプ<select id="lamp"><option value="off">非表示</option><option value="on">表示</option></select></label>
+<p class="note">時刻は2026年12月時点。運休や遅れは反映されません。<br>時刻表：Mini Tokyo 3D（© Akihiko Kusanagi, MIT License）を加工<br>天気はOpen-Meteoのデータを表示用に加工しています。<br><span id="bn"></span></p>
 <button id="demo">アラートを試す（12秒）</button>
 <button id="reset">初期値に戻す</button><button id="cfgX">閉じる</button></section>
 </div>
@@ -292,24 +387,82 @@ function neon(el,s,label){let x=2.5,d='';
   el.setAttribute('viewBox',`0 0 ${w} 29`);el.setAttribute('aria-label',label);
   el.innerHTML=`<g transform="translate(0 2.5)" fill="none" stroke-linejoin="bevel">${g('#030500',6.5,.8)}${g('var(--n2)',5.4,.22)}${g('var(--c2)',2.6,.95,'-.95 .3')}${g('var(--c1)',2.6,.95,'.95 -.3')}${g('var(--g)',2.7,1)}</g><path d="M0 0h${w}v29H0z" fill="url(#sl)"/>`}
 
+/* 戦闘機のHUD風の細い線の数字 */
+function hud(el,s,label){let x=2.5,d='';
+  for(const c of s){if(c===':'){d+=`<path d="M${x+.8} 7.5h1.8M${x+.8} 16.5h1.8"/>`;x+=6.5}else{d+=`<path transform="translate(${x})" d="${K[c]}"/>`;x+=19}}
+  const w=x-2.5;el.setAttribute('viewBox',`0 0 ${w} 29`);el.setAttribute('aria-label',label);
+  el.innerHTML=`<g transform="translate(0 2.5)" fill="none" stroke-linejoin="bevel"><g stroke="#050a0c" stroke-width="5.6" stroke-opacity=".72">${d}</g><g stroke="currentColor" stroke-width="2.3">${d}</g></g>`}
+
 /* ドット文字 */
 const G={0:[14,17,17,17,17,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[31,2,4,2,1,17,14],4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],':':[0,0,1,0,1,0,0]};
 function dots(el,s,label,f=''){
-  const key=s+OT+NX+CY+f;if(el.dataset.s===key)return;el.dataset.s=key;if(OT||f)return segs(el,s,label);if(NX)return tubes(el,s,label);if(CY)return neon(el,s,label);let x=0,on='',off='';
+  const key=s+LK+f;if(el.dataset.s===key)return;el.dataset.s=key;if(OT||f||LK==='time')return segs(el,s,label);if(LK==='jet')return hud(el,s,label);if(NX)return tubes(el,s,label);if(CY)return neon(el,s,label);let x=0,on='',off='';
   for(const c of s){const w=c===':'?1:5;G[c].forEach((r,y)=>{for(let i=0;i<w;i++){const d=`M${x+i} ${y}h.86v.86h-.86z`;if(r>>(w-1-i)&1)on+=d;else if(w>1)off+=d}});x+=w+1}
   el.setAttribute('viewBox',`0 0 ${x-1.14} 6.86`);el.setAttribute('aria-label',label);
   el.innerHTML=`<path class="off" d="${off}"/><path class="on" d="${on}"/>`}
 const I={clear:[24,66,60,189,189,60,66,24],cloud:[0,56,124,126,255,255,126,0],rain:[56,126,255,255,0,84,168,0],snow:[56,126,255,255,0,146,68,17]},IN={clear:'晴れ',cloud:'くもり',rain:'雨',snow:'雪'};
-const icon=k=>{if(NX||CY)return`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${NI[k]}" stroke="var(--n2)" stroke-opacity=".4" stroke-width="1.1"/><path d="${NI[k]}" stroke="var(--n4)" stroke-width=".5"/></g>`;let d='';I[k].forEach((r,y)=>{for(let i=0;i<8;i++)if(r>>(7-i)&1)d+=`M${i} ${y}h.88v.88h-.88z`});return`<path class="on" d="${d}"/>`};
+const icon=k=>{if(NX||CY||LK==='jet')return`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${NI[k]}" stroke="var(--n2)" stroke-opacity=".4" stroke-width="1.1"/><path d="${NI[k]}" stroke="var(--n4)" stroke-width=".5"/></g>`;let d='';I[k].forEach((r,y)=>{for(let i=0;i<8;i++)if(r>>(7-i)&1)d+=`M${i} ${y}h.88v.88h-.88z`});return`<path class="on" d="${d}"/>`};
 
 /* 祝日とダイヤ */
 const H={'2027-01-01':'元日','2027-01-11':'成人の日','2027-02-11':'建国記念の日','2027-02-23':'天皇誕生日','2027-03-21':'春分の日','2027-03-22':'振替休日','2027-04-29':'昭和の日','2027-05-03':'憲法記念日','2027-05-04':'みどりの日','2027-05-05':'こどもの日','2027-07-19':'海の日','2027-08-11':'山の日','2027-09-20':'敬老の日','2027-09-23':'秋分の日','2027-10-11':'スポーツの日','2027-11-03':'文化の日','2027-11-23':'勤労感謝の日'};
 const iso=t=>new Date(t).toISOString().slice(0,10); // tは日本時間にずらし済み
 const offDay=t=>{const d=new Date(t),k=iso(t).slice(5);return d.getUTCDay()%6===0||!!H[iso(t)]||['12-30','12-31','01-01','01-02','01-03'].includes(k)};
-// 立川に停まる終電間際の列車。分は運行日の0時から
-const T={wk:[[23,28,'中央特快','大月'],[23,32,'快速','豊田'],[23,38,'快速','豊田'],[23,42,'快速','青梅'],[23,48,'中央特快','高尾'],[23,51,'快速','高尾'],[23,55,'快速','豊田'],[24,0,'快速','高尾'],[24,5,'快速','豊田'],[24,11,'快速','豊田']],
-ho:[[23,25,'快速','大月'],[23,32,'快速','豊田'],[23,38,'快速','高尾'],[23,45,'快速','青梅'],[23,50,'快速','高尾'],[23,55,'快速','豊田'],[24,2,'快速','高尾'],[24,7,'快速','豊田'],[24,15,'快速','豊田']]};
-const DEF={wk:'00:11',ho:'00:15',walk:10,ot:'17:45',oe:'09:00',look:'cyber',bs:'12:00',be:'13:00'};let C={...DEF,...store.get('cfg')};if(!['cyber','tube','amber','lime'].includes(C.look))C.look='cyber';
+/* 新宿発・立川に停まる全列車。1行が1時間で、「分・種別・行先・立川までの分」の順。
+   出典: Mini Tokyo 3D (https://github.com/nagix/mini-tokyo-3d) の時刻表データを加工
+   The MIT License (MIT) Copyright (c) 2019-2026 Akihiko Kusanagi
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+   
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+   
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+const TY={r:'快速',t:'通勤快速',c:'中央特快',o:'青梅特快',h:'ホリデー',x:'特急'};
+const parse=t=>t.trim().split('\n').flatMap(l=>{const[h,...a]=l.split(' ');return a.map(x=>{const m=x.match(/^(\d\d)(.)(\D+)(\d+)$/);return{d:h*60+ +m[1],t:m[2],to:m[3],a:+m[4]}})});
+const T={wk:parse(`
+4 53r高尾35
+5 15r高尾35 32r高尾36 43r高尾36 57r高尾36
+6 07r高尾36 19r高尾40 25c高尾27 32r高尾42 37r青梅41 43c高尾27 45r高尾40 51r高尾40
+7 00x松本20 02r高尾37 05r青梅39 10r高尾37 16r高尾40 18r八王子41 22r高尾41 30x松本22 32r高尾37 34r高尾38 41r高尾37 44r青梅37 48r高尾40 54r高尾40
+8 00x白馬24 02r青梅37 04r高尾38 09r高尾37 12r青梅37 14r高尾38 16r豊田37 19r青梅37 22r高尾40 27r高尾39 30x甲府29 32r豊田37 34r高尾38 36r立川39 40r豊田37 42r高尾38 44r青梅37 46r豊田38 50r豊田37 52r高尾37 54r豊田39 58r青梅40
+9 00x松本31 02r高尾38 06r豊田37 08r八王子38 10r大月40 16r豊田37 18r高尾38 22r青梅41 26r高尾40 30x甲府28 34r豊田37 36r高尾37 38r青梅38 40r豊田42 45r高尾44 48c高尾30 55r青梅40
+10 00x松本25 02r高尾38 06r豊田36 08r青梅36 10r豊田40 14r高尾43 20c高尾26 24r高尾43 30x甲府23 32r青梅39 36o青梅28 39r立川40 42r高尾44 47c大月28 49r立川41 52r青梅44
+11 00x松本22 02r高尾39 04r豊田40 09c高尾28 11r高尾41 16r豊田42 21c大月27 24r青梅41 30x甲府23 32r高尾41 36r高尾44 41c高尾28 44r青梅42 49o青梅27 52r八王子38
+12 00x松本21 02r青梅39 05r豊田42 10c大月27 12r高尾39 17c高尾27 20r青梅39 24r高尾44 30x甲府23 32r豊田40 37c高尾28 39r高尾41 44r豊田42 49o青梅27 52r高尾45
+13 00x松本21 02r青梅39 07c大月27 10r青梅36 13r高尾40 17r立川42 22c高尾27 25r青梅42 30x甲府24 32r高尾38 37c大月26 40r豊田40 44r高尾43 50o青梅26 54r青梅43
+14 00x松本23 02r豊田38 07c高尾27 09r高尾40 13r青梅45 19c高尾26 23r高尾45 30x甲府23 32r高尾40 37c大月27 39r青梅40 43r立川44 48o青梅27 52r高尾37
+15 00x松本22 02r青梅39 04r豊田39 09c高尾28 11r八王子39 14r高尾39 18c高尾28 22r青梅39 26r高尾44 30x甲府25 32r大月44 36c高尾28 39r高尾40 44c高尾29 47r青梅41 52r高尾46
+16 00x松本21 02r青梅45 07c高尾27 11r高尾40 16c高尾28 20r青梅40 23r高尾39 30x甲府24 32r青梅37 35r高尾40 38r高尾41 44c高尾27 47r八王子41 50r青梅40 54r高尾40
+17 00x松本23 02r高尾42 05r高尾42 08t大月31 11r青梅40 17r高尾37 20r八王子40 22r高尾42 26r高尾44 30x甲府26 32r豊田41 35t青梅31 39r高尾41 44t高尾32 46r大月39 49r青梅42 51r高尾42 56r高尾39
+18 00x松本27 02r青梅37 04r高尾41 10t大月31 12r青梅38 15r高尾41 18r豊田44 21t河口湖31 27r青梅43 30x竜王28 32r豊田40 35t高尾31 38r高尾37 40r高尾41 43r立川42 46t青梅31 48r高尾42 56r青梅39
+19 00x松本27 02r高尾40 04r青梅41 07t大月32 09r高尾38 13r青梅41 15r高尾42 18t河口湖32 23r青梅40 27r高尾40 30x竜王29 32r立川41 34r青梅42 37t青梅32 41r豊田41 44r高尾41 47t大月31 51r青梅40 53r高尾41 58r青梅43
+20 00x松本27 02r高尾42 07t大月31 09r立川38 12r高尾40 14r青梅44 17t高尾31 24r高尾39 32r高尾41 34r青梅42 37t青梅32 40r豊田42 44r高尾45 47t高尾31 50r立川44 54r高尾45
+21 00x松本24 02r青梅41 05t青梅31 08r立川44 13r高尾41 16t高尾31 21r青梅37 25r高尾37 29r高尾41 33r豊田42 36t青梅31 40r高尾44 46r高尾45 50t高尾31 53r豊田40 57r高尾44
+22 00x甲府27 03r豊田42 06t高尾31 09r豊田43 15r高尾42 20c高尾28 25r高尾40 28r青梅43 33o青梅29 36r高尾37 41r青梅41 45r高尾46 51c高尾27 53r豊田40 57r立川43
+23 00x甲府27 02r高尾41 08c高尾28 10r豊田38 16r豊田43 23r高尾40 28c大月28 32r豊田37 38r豊田41 42r青梅40 48c高尾27 51r高尾37 55r豊田37
+24 00r高尾37 05r豊田37 11r豊田38`),ho:parse(`
+4 54r高尾34
+5 15r高尾33 33r高尾32 43r高尾33 59r高尾32
+6 10r高尾37 14c高尾26 26r高尾34 35r高尾34 40r高尾38 45h青梅26 48r青梅37 54r高尾38
+7 00x松本20 05r立川39 11r高尾39 16r高尾41 20c高尾26 24r高尾38 30x松本22 32r高尾35 35r豊田39 40r青梅41 44h青梅27 50c高尾27 54r高尾38
+8 00x白馬23 02r高尾41 07r青梅40 11o青梅27 16r高尾38 19r青梅42 23c高尾27 25r高尾38 28r高尾41 30x甲府26 34r豊田38 38h青梅27 41r立川39 45r高尾41 49c高尾26 54r高尾43
+9 00x松本22 02x松本26 04r高尾37 07o青梅27 10r青梅36 14r豊田39 18r青梅38 22c大月26 26r高尾37 30x甲府28 32r八王子34 34r高尾35 37r青梅35 42r青梅39 46r高尾41 51c高尾26 54r八王子39
+10 00x松本23 02r高尾39 06r立川43 10o青梅28 13r八王子44 17c高尾27 21r高尾38 26r高尾40 30x甲府22 36o青梅26 38r青梅37 43r豊田36 47c大月25 50r高尾36 55r青梅39
+11 00x松本21 02r高尾41 06c高尾24 10r高尾39 14c高尾25 16r青梅41 21o青梅25 24r高尾41 30x甲府21 32r立川40 36c大月24 38r高尾42 43o青梅25 47r豊田40 52c高尾24 56r青梅39
+12 00x松本22 03r豊田39 07c大月25 09r立川40 13c高尾25 16r高尾38 20o青梅25 24r高尾41 30x甲府21 32r八王子40 36c高尾24 39r豊田40 43o青梅25 46r青梅39 51c高尾24 54r立川41
+13 00x松本21 02r高尾39 06c大月24 08r高尾42 13c高尾25 17r立川40 21o青梅25 25r豊田41 30x甲府22 32r高尾42 36c高尾24 41r高尾39 45c大月25 48r立川39 52o青梅25 55r青梅39
+14 00x松本22 02r高尾41 06c高尾24 08r八王子42 13c高尾24 17r青梅40 22o青梅25 26r高尾38 30x甲府22 32r青梅36 36c大月24 41r高尾37 46r青梅41 50c高尾24 53r立川37 57r豊田38
+15 00x松本22 02r高尾40 06c高尾25 09r豊田40 13c高尾25 17r青梅38 21o青梅25 25r高尾39 30x甲府21 32r高尾40 36c高尾24 40r大月44 44o青梅25 48r高尾41 52c高尾25 55r青梅42
+16 00x松本20 02r高尾44 06o青梅26 13c高尾26 19r高尾34 23r青梅37 27r立川41 30x甲府25 33r青梅42 37c高尾27 41r高尾37 45c高尾26 49r高尾39 52r青梅38 57r高尾36
+17 00x松本23 03r高尾38 07r高尾39 11c大月26 15r高尾38 22o青梅27 24r青梅37 27r八王子37 30x甲府26 35r青梅40 40r高尾38 44c高尾27 47r高尾35 52r豊田36 56r高尾40
+18 00x松本24 02r青梅42 06c大月27 10r高尾37 14c大月26 17r青梅35 21r高尾37 26r青梅41 30x竜王24 32r高尾40 36c河口湖26 40r青梅36 44r高尾39 48r青梅42 52c高尾27
+19 00x松本25 02r大月38 05r豊田38 09c高尾27 11r高尾34 16r八王子38 20r高尾40 24c河口湖27 27r青梅37 30x竜王26 32r高尾35 37r青梅38 41r高尾37 44c大月27 47r高尾35 50r青梅39 55r高尾39
+20 00x松本24 02r青梅39 07r豊田38 11c大月26 16r八王子38 20r高尾37 24c高尾26 28r立川35 32r青梅34 37r八王子40 43r高尾38 47c高尾26 51r高尾38 56r高尾40
+21 00x松本23 02r青梅38 06o青梅27 08r高尾35 15r立川35 18r豊田35 22r青梅38 26r高尾37 30c高尾26 34r青梅34 39r高尾39 44r豊田42 48c高尾26 54r高尾42
+22 00x甲府23 02r豊田37 06c高尾26 12r高尾40 17r豊田41 22c高尾26 27r高尾34 33r青梅35 38r高尾40 43r青梅39 48c高尾26 53r高尾37
+23 00x甲府25 06r立川38 14c高尾26 19r高尾34 25r大月34 32r豊田34 38r高尾34 45r青梅35 50r高尾34 55r豊田35
+24 02r高尾34 07r豊田35 15r豊田34`)};
+const DEF={wk:'00:11',ho:'00:15',walk:20,v:2,ot:'17:45',oe:'09:00',look:'cyber',bs:'12:00',be:'13:00',lmp:'off',auto:'on',exp:'off'};const sv=store.get('cfg');if(sv&&!sv.v&&sv.walk===10)sv.walk=20; // 以前の初期値10分のままなら20分へ
+let C={...DEF,...sv,v:2};if(!['cyber','tube','amber','lime','time','ship','jet'].includes(C.look))C.look='cyber';
 const mins=s=>{const[h,m]=s.split(':').map(Number);return(h<4?h+24:h)*60+m};
 const hm=m=>Math.floor(m/60)%24+':'+p2(m%60);
 const left=ms=>{const m=Math.ceil(ms/6e4),h=Math.floor(m/60);return h?`${h}時間${p2(m%60)}分`:`${m}分`};
@@ -317,10 +470,10 @@ const left=ms=>{const m=Math.ceil(ms/6e4),h=Math.floor(m/60);return h?`${h}時�
 // 画面の高さに合わせて列車の行数を決める
 let NR=3,TK=true;
 const fit=()=>{const h=innerHeight,over=()=>document.documentElement.scrollHeight>innerHeight,l=innerWidth>h&&innerWidth>=560;
-  NR=l?5:h<600?2:h<710?3:h<770?4:5;TK=true;tick();
-  while(NR>2&&over()){NR--;tick()}
+  NR=l?5:h<600?3:h<770?4:h<840?5:6;TK=true;tick();
+  while(NR>3&&over()){NR--;tick()}
   if(over()){TK=false;tick()}
-  if(over()){NR=1;tick()}};
+  while(NR>1&&over()){NR--;tick()}};
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
 let PH=0,END=0,demoAt=0;
 setInterval(()=>{if(END&&!document.hidden)segs($('cs'),p2(Math.floor(Math.max(0,END-jst())/10)%100),'')},60);
@@ -329,13 +482,13 @@ function tick(){
   const n=jst(),d=new Date(n),day=Math.floor(n/DAY)*DAY;
   const cm=d.getUTCHours()*60+d.getUTCMinutes(),[oa,ob,ba,be]=[C.ot,C.oe,C.bs,C.be].map(v=>v.split(':').reduce((a,b)=>a*60+ +b,0));
   const within=(a,b)=>a<=b?cm>=a&&cm<b:cm>=a||cm<b;
-  OT=within(oa,ob);RS=!OT&&within(ba,be);if(RS)OT=true; // 休憩中は時間外と同じ画面を紫と緑で使う
+  OT=C.auto!=='off'&&within(oa,ob);RS=C.auto!=='off'&&!OT&&within(ba,be);if(RS)OT=true; // 休憩中は時間外と同じ画面を紫と緑で使う
   document.documentElement.classList.toggle('ot',OT);
-  const lk=RS?'rs':OT?'ot':C.look;if(lk!==LK){LK=lk;NX=lk==='tube'||lk==='amber';CY=lk==='cyber';const c=document.documentElement.classList;c.toggle('nx',NX);c.toggle('amber',lk==='amber');c.toggle('cy',CY);c.toggle('rs',RS);$('otw').textContent=RS?'休憩中':'時間外';$('ots').parentNode.className='';wx();setTimeout(fit)}
+  const lk=RS?'rs':OT?'ot':C.look;if(lk!==LK){LK=lk;NX=lk==='tube'||lk==='amber';CY=lk==='cyber';const c=document.documentElement.classList;c.toggle('nx',NX);c.toggle('amber',lk==='amber');c.toggle('cy',CY);c.toggle('rs',RS);c.toggle('tm',lk==='time');c.toggle('sh',lk==='ship');c.toggle('jt',lk==='jet');$('otw').textContent=RS?'休憩中':'時間外';$('ots').parentNode.className='';wx();setTimeout(fit)}
   const dk=iso(n)+LK;if(dk!==dateKey){dateKey=dk;const e=$(OT?'otd':'date'),mo=d.getUTCMonth()+1,da=d.getUTCDate(),y=d.getUTCFullYear(),wd=W[d.getUTCDay()]+'曜日';
     e.setAttribute('role','img');e.setAttribute('aria-label',`${y}年${mo}月${da}日${OT?' '+wd:''}`);
     e.innerHTML=(OT?'':`<span class="y"><svg data-v="${y}"></svg></span>`)+`<svg data-v="${mo}"></svg><s>月</s><svg data-v="${da}"></svg><s>日</s>`+(OT?`<em>${wd}</em>`:'');
-    for(const v of e.querySelectorAll('svg'))(OT||NX?segs:CY?neon:dots)(v,v.dataset.v,'')}
+    for(const v of e.querySelectorAll('svg'))(OT||NX?segs:dots)(v,v.dataset.v,'')}
   if(RS){const z=((be-cm+1440)%1440)*60-d.getUTCSeconds();$('ots').textContent='〜'+C.be;$('ote').textContent=`残り${Math.floor(z/60)}:${p2(z%60)}`;$('ots').parentNode.className=z<=300?'en':''}
   else if(OT){const e=(cm-oa+1440)%1440;$('ots').textContent=C.ot+'〜';$('ote').textContent=`+${Math.floor(e/60)}:${p2(e%60)}`}
   dots($('clk'),`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`,`${d.getUTCHours()}時${d.getUTCMinutes()}分`);
@@ -353,16 +506,16 @@ function tick(){
   END=ms?L:0;
   dots($('cd'),ms?`${p2(Math.floor(r/6e4))}:${p2(Math.floor(r/1e3)%60)}`:`${p2(Math.floor(q/3600))}:${p2(Math.floor(q/60)%60)}:${p2(q%60)}`,'終電まで'+left(r),P?'p':'');
   $('pg').style.width=Math.min(100,Math.max(0,(n-s-240*6e4)/(L-s-240*6e4)*100))+'%';
-  const key=[Math.floor(n/6e4),s,JSON.stringify(C),NR,TK,LK].join();if(key===rowKey)return;rowKey=key;
-  const lm=mins(C[k]),std=C[k]===DEF[k],go=L-C.walk*6e4;
+  // 今すぐ出て乗れる列車 = 発車が「今 + 新宿駅までの時間」以降。最終は必ず最後の行に置く
+  const lm=mins(C[k]),rdy=n+C.walk*6e4,ok=T[k].filter(x=>x.d<lm&&s+x.d*6e4>=rdy&&(x.t!=='x'||C.exp==='on'));
+  const key=[Math.floor(n/6e4),s,JSON.stringify(C),NR,TK,LK,ok.length].join();if(key===rowKey)return;rowKey=key;
+  const lz=T[k].find(x=>x.d===lm&&x.t!=='x'),go=L-C.walk*6e4;
   $('dia').textContent=k==='ho'?'土休日ダイヤ':'平日ダイヤ';
-  $('leave').innerHTML=`<span>${gone&&s>day-DAY&&d.getUTCHours()<4?'発車済み。次は ':'終電 '}${hm(lm)}発${std&&k==='wk'&&!gone?'（立川 0:49着）':''}</span><span>${n<go?`${hm(lm-C.walk)}までに出発`:`${hm(lm-C.walk)}の目安を超過`}</span>`;
-  let a=T[k].map(x=>[x[0]*60+x[1],x[2],x[3]]).filter(x=>x[0]<lm);
-  const m=T[k].find(x=>x[0]*60+x[1]===lm);a.push([lm,m?m[2]:'終電',m?m[3]:'立川方面']);
-  a=a.filter(x=>s+x[0]*6e4>n).slice(-NR);
-  const z=a[a.length-1];
-  $('rows').innerHTML=a.map(x=>`<tr${x===z?' class="z"':''}><td${/特快/.test(x[1])?' class="b"':''}>${x[1]}</td><td class="n v">${hm(x[0])}</td><td>${x[2]}${x===z?'<em>最終</em>':''}</td><td class="n">${left(s+x[0]*6e4-n).replace(/時間|分/g,"<i>$&</i>")}</td></tr>`).join('');
-  const tn=`立川方面の最終電車は ${hm(lm)}発 ${z[1]==='終電'?'':z[1]+' '}${z[2].replace('方面','')}行きです。`+(iso(s).slice(5)==='12-31'?'　大晦日は最終電車のあとも、三鷹乗り換えの臨時列車があります。':'')+(iso(s)>='2027-03-13'?'　ダイヤ改正後です。設定で時刻をご確認ください。':'　お乗り遅れのないようご注意ください。');
+  $('leave').innerHTML=`<span>${gone&&s>day-DAY&&d.getUTCHours()<4?'発車済み。次は ':'終電 '}${hm(lm)}発${lz&&!gone?`（立川 ${hm(lm+lz.a)}着）`:''}</span><span>${n<go?`${hm(lm-C.walk)}までに出発`:`${hm(lm-C.walk)}の目安を超過`}</span>`;
+  const z=T[k].find(x=>x.d===lm&&x.t!=='x')||{d:lm,t:'',to:'立川方面'},a=NR>1?[...ok.slice(0,NR-1),z]:[ok[0]||z],nm=x=>TY[x.t]||'終電';
+  $('rows').innerHTML=a.map(x=>`<tr${x===z?' class="z"':''}><td class="k-${x.t}">${nm(x)}</td><td class="n v">${hm(x.d)}</td><td>${x.to}${x===z?'<em>最終</em>':''}</td><td class="n">${left(s+x.d*6e4-n).replace(/時間|分/g,"<i>$&</i>")}</td></tr>`).join('');
+  const say=x=>`${hm(x.d)}発 ${x.t?nm(x)+' ':''}${x.to.replace('方面','')}行き${x.a?`（立川 ${hm(x.d+x.a)}着）`:''}`;
+  const tn=(ok[0]?`今から新宿駅まで${C.walk}分。次に乗れるのは ${say(ok[0])}です。　`:'')+`最終は ${say(z)}です。`+(iso(s).slice(5)==='12-31'?'　大晦日は最終のあとも、三鷹乗り換えの臨時列車があります。':'')+(iso(s)>='2027-03-13'?'　ダイヤ改正後です。時刻をご確認ください。':'');
   const te=$('tnote').firstChild;if(te.textContent!==tn){te.textContent=tn;te.style.animationDuration=Math.round(6+tn.length*.24)+'s'}
   $('tnote').hidden=!TK;
   $('wat').textContent=wt(n)}
@@ -398,13 +551,25 @@ async function load(){
     const days=D.time.map((t,i)=>[t,Math.round(D.temperature_2m_max[i]),Math.round(D.temperature_2m_min[i]),D.precipitation_probability_max[i]??'--',code(D.weather_code[i])]);
     if(!days.length||!Number.isFinite(v.current.temperature_2m))throw 0;
     X={at:jst(),t:v.current.temperature_2m,c:code(v.current.weather_code),om:1,src:'',days};store.set('wx',X);wx()
-  }catch{wx();$('wnote').textContent='天気を更新できませんでした。前回の予報を表示しています。'}
+  }catch{wx();$('wnote').textContent='天気を更新できず、前回の予報です'}
   b.disabled=false;b.textContent='更新';busy=false}
 const stale=()=>{if(document.visibilityState==='visible'&&(!X.om||jst()-X.at>30*6e4))load()};
 $('wup').hidden=false;$('wup').onclick=load;stale();setInterval(stale,5*6e4);
 document.addEventListener('visibilitychange',stale);
 
 /* 設定 */
+/* 忙しさランプ。押した色が点灯し、点灯中の色をもう一度押すと画面いっぱいに光る */
+{let v=store.get('lamp')|0,lock=null,tm=0;const big=$('big'),TX=[,['余裕','いつでもどうぞ'],['普通','声をかけて大丈夫です'],['多忙','急ぎの用件だけお願いします']];
+  const wake=async()=>{try{lock=await navigator.wakeLock.request('screen');if(big.hidden)lock.release()}catch{}}; // 大きく光らせている間は画面を消さない
+  const now=()=>{const d=new Date(jst());$('bt').textContent=d.getUTCHours()+':'+p2(d.getUTCMinutes());$('bl').textContent=PH?$('cd').getAttribute('aria-label'):''};
+  const show=()=>{$('tw').dataset.l=v;for(const i of[1,2,3]){$('l'+i).setAttribute('aria-pressed',i===v);$('b'+i).setAttribute('aria-pressed',i===v)}
+    if(v){big.dataset.l=v;$('bw').textContent=TX[v][0];$('bm').textContent=TX[v][1]}};
+  const open=()=>{now();big.hidden=false;clearInterval(tm);tm=setInterval(now,1e3);wake();$('bx').focus({preventScroll:true})};
+  const close=()=>{if(big.hidden)return;big.hidden=true;clearInterval(tm);lock?.release().catch(()=>{});lock=null;if(v)$('l'+v).focus({preventScroll:true})};
+  const set=x=>{v=x;store.set('lamp',v);show()};
+  for(const i of[1,2,3]){$('l'+i).onclick=()=>v===i?open():set(i);$('b'+i).onclick=()=>set(i)}
+  $('b0').onclick=()=>{set(0);close()};$('bx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!big.hidden)wake()});show()}
 /* 電池。対応ブラウザ（AndroidのChromeなど）だけで表示する */
 (async()=>{let b;try{b=await navigator.getBattery()}catch{}
   if(!b){$('bn').textContent='電池残量はこのブラウザでは取得できません。';return}
@@ -420,10 +585,11 @@ document.addEventListener('visibilitychange',stale);
     else{const f=E.requestFullscreen||E.webkitRequestFullscreen;if(!f)return tell();await f.call(E,{navigationUI:'hide'})}}catch{tell()}};
   for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{b.textContent=on()?'解除':'全画面'})}
 
-const fill=()=>{$('tWk').value=C.wk;$('tHo').value=C.ho;$('walk').value=C.walk;$('tOt').value=C.ot;$('tOe').value=C.oe;$('look').value=C.look;$('tBs').value=C.bs;$('tBe').value=C.be};fill();
+const lampVis=()=>{document.documentElement.classList.toggle('nolamp',C.lmp!=='on');setTimeout(fit)};
+const fill=()=>{$('tWk').value=C.wk;$('tHo').value=C.ho;$('walk').value=C.walk;$('tOt').value=C.ot;$('tOe').value=C.oe;$('look').value=C.look;$('tBs').value=C.bs;$('tBe').value=C.be;$('exp').value=C.exp;$('lamp').value=C.lmp;$('auto').value=C.auto;lampVis()};fill();
 const cfg=o=>{$('cfg').hidden=!o;$('cfgBtn').setAttribute('aria-expanded',o);$(o?'cfgX':'cfgBtn').focus({preventScroll:true})};$('cfgBtn').onclick=()=>cfg(true);$('cfgX').onclick=()=>cfg(false);addEventListener('keydown',e=>{if(e.key==='Escape')cfg(false)});
-const save=()=>{C={wk:$('tWk').value||C.wk,ho:$('tHo').value||C.ho,ot:$('tOt').value||C.ot,oe:$('tOe').value||C.oe,look:$('look').value,bs:$('tBs').value||C.bs,be:$('tBe').value||C.be,walk:Math.min(180,Math.max(0,Math.round(+$('walk').value||0)))};store.set('cfg',C);tick()};
-for(const i of['tWk','tHo','walk','tOt','tOe','look','tBs','tBe'])$(i).onchange=save;
+const save=()=>{C={v:2,wk:$('tWk').value||C.wk,ho:$('tHo').value||C.ho,ot:$('tOt').value||C.ot,oe:$('tOe').value||C.oe,look:$('look').value,bs:$('tBs').value||C.bs,be:$('tBe').value||C.be,exp:$('exp').value,lmp:$('lamp').value,auto:$('auto').value,walk:Math.min(180,Math.max(0,Math.round(+$('walk').value||0)))};store.set('cfg',C);lampVis();tick()};
+for(const i of['tWk','tHo','walk','tOt','tOe','look','tBs','tBe','exp','lamp','auto'])$(i).onchange=save;
 $('demo').onclick=()=>{cfg(false);demoAt=Date.now();tick()};
 $('reset').onclick=()=>{C={...DEF};store.set('cfg',C);fill();tick()};
 tick();setInterval(tick,250);
